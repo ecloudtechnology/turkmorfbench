@@ -41,6 +41,7 @@ def oku_v2(cevap, n):
     return None
 
 M = V.yukle("cekirdek"); IDX = {m["kimlik"]: i for i, m in enumerate(M)}
+KARMA = {k for k in {m["kova"] for m in M} if {m["gercek"] for m in M if m["kova"] == k} == {True, False}}
 D = sys.argv[1] if len(sys.argv) > 1 else "sohbet_cikti"; sonuc = {}; dog = {}
 for f in sorted(glob.glob(f"{D}/*.jsonl") + glob.glob(f"{D}/*.jsonl.gz")):
     ad = os.path.basename(f).split(".jsonl")[0]
@@ -52,7 +53,8 @@ for f in sorted(glob.glob(f"{D}/*.jsonl") + glob.glob(f"{D}/*.jsonl.gz")):
         d = [int(s == M[IDX[r["kimlik"]]]["altin_sira"]) for s, r in zip(sec, R)]
         dog[(ad, surum)] = d
         ga = kume_bootstrap(M, d, "hucre")
-        ger = [x for x, m in zip(d, M) if m["gercek"]]; non = [x for x, m in zip(d, M) if not m["gercek"]]
+        # uydurma gövde yalnız üç kovada var; gerçek-uydurma karşılaştırması yalnız iki türü birlikte içeren kovalarda
+        ger = [x for x, m in zip(d, M) if m["kova"] in KARMA and m["gercek"]]; non = [x for x, m in zip(d, M) if m["kova"] in KARMA and not m["gercek"]]
         sonuc.setdefault(ad, {})[surum] = {"oran": sum(d) / len(d), "ga": list(ga.ci), "okunamadi": sum(s is None for s in sec),
                                            "gercek": sum(ger) / len(ger), "nonce": sum(non) / len(non)}
 for ad, r in sorted(sonuc.items(), key=lambda x: -x[1]["v2"]["oran"]):
