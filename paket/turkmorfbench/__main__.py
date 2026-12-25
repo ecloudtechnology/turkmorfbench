@@ -3,6 +3,8 @@
 
     turkmorfbench olc --model ecloudtech/Erk-32B
     turkmorfbench olc --uc http://localhost:8000/v1 --model erk --katman tam
+    turkmorfbench gonder --model kurum/model --klasor gonderim/
+    turkmorfbench dogrula gonderim/
     turkmorfbench bilgi
 """
 import argparse
@@ -10,7 +12,7 @@ import json
 import sys
 
 from . import __version__
-from . import veri, olcum, rapor, oku
+from . import veri, olcum, rapor, oku, gonderim
 
 
 def _ilerleme(i, n):
@@ -70,6 +72,56 @@ def komut_bilgi(a):
         print("  %-28s %6d" % (a_, n))
 
 
+def komut_gonder(a):
+    import os
+    os.makedirs(a.klasor, exist_ok=True)
+    try:
+        gonderim.kosum_ac(a.klasor, {"model": a.model, "uc": a.uc, "dtype": None if a.uc else a.dtype,
+                                     "surum": __version__})
+    except ValueError as e:
+        sys.exit(str(e))
+    if a.uc:
+        arka = olcum.Uzak(a.uc, a.model, a.anahtar)
+        if not arka.echo_destegi():
+            sys.exit("Bu uç `echo` desteklemiyor; harf protokolü ölçülemez. "
+                     "Sohbet protokolüyle gönderim için GONDERIM.md'ye bakın.")
+        ayar = "uzak uç /v1/completions, echo"
+    else:
+        arka = olcum.Yerel(a.model, a.dtype)
+        ayar = "yerel ağırlık, %s" % a.dtype
+    try:
+        gonderim.ham_topla(arka, veri.yukle("cekirdek"),
+                           os.path.join(a.klasor, "cikti.jsonl"), _ilerleme)
+    except (RuntimeError, ValueError) as e:
+        sys.exit("Ölçüm durdu: %s" % e)
+    yol = os.path.join(a.klasor, "model.json")
+    if not os.path.exists(yol):
+        k = dict.fromkeys(gonderim.ZORUNLU, "")
+        k.update(ad=a.model.split("/")[-1], protokol="harf",
+                 arac="turkmorfbench %s" % __version__, ayar=ayar)
+        with open(yol, "w", encoding="utf8") as f:
+            json.dump(k, f, ensure_ascii=False, indent=2)
+    print("yazıldı: %s\nmodel.json içindeki boş alanları doldurup `turkmorfbench dogrula %s` koşun."
+          % (a.klasor, a.klasor), file=sys.stderr)
+
+
+def komut_dogrula(a):
+    r, hata = gonderim.dogrula(a.klasor)
+    if hata:
+        print("GEÇERSİZ (%d sorun)" % len(hata))
+        for h in hata[:20]:
+            print("  -", h)
+        return 1
+    print("GEÇERLİ  %s · %s\n  doğruluk %%%.1f [%.1f–%.1f] · %d madde / %d küme\n"
+          "  gerçek gövde %%%.1f · uydurma gövde %%%.1f · okunamayan %d"
+          % (r["ad"], r["protokol"], 100 * r["dogruluk"], 100 * r["ga95"][0], 100 * r["ga95"][1],
+             r["n"], r["n_kume"], 100 * r["gercek_govde"], 100 * r["uydurma_govde"], r["okunamadi"]))
+    if a.cikti:
+        with open(a.cikti, "w", encoding="utf8") as f:
+            json.dump(r, f, ensure_ascii=False, indent=2)
+    return 0
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="turkmorfbench",
                                 description="Türkçe morfoloji kıyası — eCloud Tech.")
@@ -92,6 +144,19 @@ def main(argv=None):
     o.add_argument("--tokenizer-kapat", action="store_true", dest="tokenizer_kapat")
     o.add_argument("--isci", type=int, help="uzak uçta paralel istek sayısı (varsayılan 8)")
     o.set_defaults(fn=komut_olc)
+
+    g = alt.add_parser("gonder", help="liderlik tablosu için ham çıktı üret (harf)")
+    g.add_argument("--model", required=True)
+    g.add_argument("--klasor", required=True)
+    g.add_argument("--uc")
+    g.add_argument("--anahtar")
+    g.add_argument("--dtype", default="float32", help="büyük modeller için bfloat16")
+    g.set_defaults(fn=komut_gonder)
+
+    d = alt.add_parser("dogrula", help="gönderim klasörünü denetle ve puanla")
+    d.add_argument("klasor")
+    d.add_argument("--cikti", help="JSON sonuç dosyası")
+    d.set_defaults(fn=komut_dogrula)
 
     b = alt.add_parser("bilgi", help="kıyas hakkında")
     b.set_defaults(fn=komut_bilgi)

@@ -1,5 +1,21 @@
 # Değişiklik kaydı · Changelog
 
+## 3.9.0 — 2026-12-26 · açık gönderim ve harness görevi / open submissions and harness task
+
+Veri, puanlama ve yayımlanan sayılar değişmedi.
+
+- `turkmorfbench gonder` ve `turkmorfbench dogrula`: liderlik tablosu için ham çıktı üretimi, denetimi ve puanlaması.
+- `turkmorfbench.sohbet`: sohbet protokolünün istemi ve cevap okuyucusu pakete girdi.
+- `lm_eval_gorevi/`: lm-evaluation-harness görevi ve referans puanlayıcıyla eşdeğerlik raporu.
+- `GONDERIM.md`, `denetim/` (kör altın cevap denetimi protokolü ve araçları), `.zenodo.json`.
+
+Data, scoring and published figures are unchanged.
+
+- `turkmorfbench gonder` and `turkmorfbench dogrula`: produce, check and score raw output for the leaderboard.
+- `turkmorfbench.sohbet`: the chat protocol's prompt and answer reader are now part of the package.
+- `lm_eval_gorevi/`: lm-evaluation-harness task with an equivalence report against the reference scorer.
+- `GONDERIM.md`, `denetim/` (blind gold-answer audit protocol and tools), `.zenodo.json`.
+
 ## 3.8.1 — 2026-12-25 · güven aralığı kümelemesi / interval clustering
 
 Veri ve puanlama değişmedi; bütün doğruluk sayıları ve sıralama 3.8.0 ile aynıdır.

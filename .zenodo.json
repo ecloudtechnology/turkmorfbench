@@ -1,0 +1,13 @@
+{
+  "title": "TurkMorfBench: A Diagnostic Morphology Benchmark for Turkish Language Models",
+  "upload_type": "software",
+  "description": "Turkish morphology benchmark for language models: 466,517 rule-generated items in 14 buckets, nonce-stem controls, rule-named distractors and clustered confidence intervals. The archive contains the rule engine, the evaluation package, the core item set and published chat-protocol model outputs.",
+  "creators": [{"name": "eCloud Tech."}],
+  "license": "Apache-2.0",
+  "language": "tur",
+  "keywords": ["Turkish", "morphology", "benchmark", "language models", "vowel harmony", "wug test"],
+  "notes": "Code: Apache-2.0. Data: CC BY 4.0 (LICENSE-DATA).",
+  "related_identifiers": [
+    {"identifier": "https://huggingface.co/datasets/ecloudtech/TurkMorfBench", "relation": "isSupplementedBy", "resource_type": "dataset"}
+  ]
+}

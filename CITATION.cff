@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use TurkMorfBench, please cite it as below. A paper citation will replace this entry when published."
 title: "TurkMorfBench: A Diagnostic Morphology Benchmark for Turkish Language Models"
 type: software
-version: 3.8.1
-date-released: 2026-12-25
+version: 3.9.0
+date-released: 2026-12-26
 authors:
   - name: "eCloud Tech."
     city: "Şanlıurfa"

@@ -7,7 +7,7 @@ uydurma gövde kontrolü, kova bazında teşhis, tokenizer çözümlemesi.
 
 [eCloud Tech.](https://www.e-cloud.web.tr) · code Apache-2.0 · data CC BY 4.0 ·
 [data](https://huggingface.co/datasets/ecloudtech/TurkMorfBench) ·
-[code](https://github.com/ecloudtechnology/turkmorfbench) · frozen release **3.8.1**
+[code](https://github.com/ecloudtechnology/turkmorfbench) · release **3.9.0**
 
 ```bash
 pip install turkmorfbench
@@ -158,6 +158,30 @@ dondurulmuş. TurkishMMLU: aynı sabit betikle 652 temiz soru (beş şık, şans
 değil, eşli farkın kümeli önyüklemesine bakılır (`esli_fark`). Morfoloji parametre sayısıyla ölçeklenmez:
 TurkishMMLU'da şans düzeyindeki 0,8–2B modeller morfolojide 32B modellerle aynı banttadır.
 
+**Sohbet protokolü.** Aynı 1.836 çekirdek madde, sohbet modellerine istem olarak sorulur: gövde ve harfli adaylar verilir, model yalnız doğru adayın harfini yazar. Sohbet şablonu, düşünme kapalı, açgözlü çözme, en fazla 512 jeton. Harf, cevabın kendisinden okunur: tek harf ya da harfle başlayan cevap; şıkları tek tek inceleyen cevapta "doğru cevap: C" gibi açık ifade. Okunamayan cevap yanlış sayılır. Bu kip modelin talimata uyarak seçim yapma becerisini ölçer; log-olasılık tablosundan ayrı raporlanır.
+
+| # | model | geliştiren | boyut | sohbet protokolü | %95 GA | gerçek gövde¹ | uydurma gövde¹ |
+|---|---|---|---|---|---|---|---|
+| 1 | Erk Law | eCloud Tech. | 27B | **74,3** | 71,6–76,8 | 93,6 | 82,1 |
+| 2 | Erk-32B *(v2)* | eCloud Tech. | 32B | **72,4** | 69,8–74,9 | 89,0 | 77,9 |
+| 3 | Turkish-Gemma-9b-v0.1 | YTÜ COSMOS | 9B | **68,4** | 65,8–70,8 | 84,4 | 69,5 |
+| 4 | Erk-14B *(v2)* | eCloud Tech. | 14B | **67,9** | 65,4–70,3 | 82,8 | 70,3 |
+| 5 | Mizan-27B | Alican Kiraz | 27B | **67,9** | 65,3–70,3 | 80,6 | 70,9 |
+| 6 | Erk-14B *(v1)* | eCloud Tech. | 14B | **65,5** | 62,8–67,9 | 80,0 | 66,7 |
+| 7 | Qwen3-32B | Alibaba | 32B | **65,4** | 62,7–68,0 | 83,0 | 71,1 |
+| 8 | Qwen3.8-27B | Alibaba | 27B | **58,7** | 56,1–61,3 | 74,0 | 62,9 |
+| 9 | wiroai-turkish-llm-9b | WiroAI | 9B | **57,4** | 54,9–59,7 | 68,6 | 59,4 |
+| 10 | Turkish-Llama-8b-Instruct-v0.1 | YTÜ COSMOS | 8B | **51,2** | 48,6–53,7 | 63,6 | 51,8 |
+| 11 | Trendyol-LLM-7B-chat-v4.1.0 | Trendyol | 7B | **47,8** | 45,5–50,2 | 54,0 | 41,6 |
+| 12 | Trendyol-LLM-7b-chat-v1.0 | Trendyol | 7B | **36,3** | 34,1–38,4 | 39,4 | 32,1 |
+| 13 | Kumru-2B | VNGRS | 2B | **33,4** | 31,3–35,6 | 31,6 | 31,3 |
+| 14 | Turkcell-LLM-7b-v1 | Turkcell | 7B | **28,4** | 26,4–30,5 | 27,4 | 26,7 |
+
+¹ Uydurma gövde yalnız ad çekimi, ad yuvası ve ek zinciri kovalarında bulunur; diğer 11 kova yalnız gerçek kelimedir. Gerçek–uydurma karşılaştırması bu üç kovada, 500 gerçek ve 498 uydurma maddede yapılır.
+
+Erk Law, Erk-32B v2 dışındaki her modelin önündedir (eşli kümeli fark, Erk-32B v2 ile +1,9 [−0,2; +4,0], Turkish-Gemma ile +5,9 [+3,8; +8,1], Mizan-27B ile +6,4 [+4,2; +8,6]). Taban modeller (sohbet şablonu yok) bu tabloda yer almaz. Mizan-27B yalnız Q4_K_M GGUF olarak yayımlandığı için tam ağırlığa geri çevrilerek ölçüldü. Qwen3.6-27B düşünme kapalıyken de uzun açıklama yazdığından 512 jetonluk sınırda cevaplarının çoğu harfe ulaşmadan kesildi; bu yüzden tabloya alınmadı. Cevaplar ve betikler: `sonuclar/sohbet/`.
+
+
 **Sonuç kurala bağlı değil.** 15 modelde `harf`, `ham` ve `jeton` aynı uçları
 verir (ilk iki ve son üç sıra aynı); `ham` 1–4, `jeton` 2–16 puan aşağıda kalır.
 `pmi` ve `pmi_harf` 21–51 aralığına çöker: koşulsuz olasılıkla normalleştirmek,
@@ -180,6 +204,14 @@ gövdeyi bütün tutup tutmadığına göre ayırır ve parçalanmanın puan mal
 verir. Türkçede jeton başına bölen bir ölçüde tam sözcük jetonlu küçük modeller
 en çok kaybeder; `harf` bu yüzden birincil kuraldır.
 
+### Kendi modelinizi ölçün ve gönderin
+
+- **lm-evaluation-harness:** [`lm_eval_gorevi/turkmorfbench`](https://github.com/ecloudtechnology/turkmorfbench/tree/main/lm_eval_gorevi/turkmorfbench) görevi aynı istemi ve karakter normalleştirmesini kullanır.
+- **Liderlik tablosu:** `turkmorfbench gonder` ham çıktıyı üretir, `turkmorfbench dogrula` denetleyip puanlar. Kurallar
+  bütün modeller için aynıdır: [GONDERIM.md](https://github.com/ecloudtechnology/turkmorfbench/blob/main/GONDERIM.md)
+- **Altın cevap denetimi:** bağımsız uzmanlar için kör denetim protokolü [denetim/PROTOKOL.md](https://github.com/ecloudtechnology/turkmorfbench/blob/main/denetim/PROTOKOL.md) dosyasındadır.
+- TurkMorfBench'i sürdüren eCloud Tech., tablodaki Erk ve Erk Law modellerinin de geliştiricisidir.
+
 ### Bilinen sınırlar
 
 - `ek_zinciri` kovası 3.6 çekirdeğinde 15 modelin 13'ünde ≥%96: ayırt etmiyor.
@@ -191,7 +223,7 @@ en çok kaybeder; `harf` bu yüzden birincil kuraldır.
 
 ### Sürümler
 
-3.8.1 dondurulmuş yayın sürümüdür (veri 3.6.0, puanlama 3.7.0, güven aralığı kümelemesi 3.8.1). Veri ya da puanlama kodunu değiştiren her
+Güncel sürüm 3.9.0'dır (veri 3.6.0, puanlama 3.7.0, güven aralığı kümelemesi 3.8.1); 3.8.1 sonuçlarıyla doğrudan karşılaştırılır. Veri ya da puanlama kodunu değiştiren her
 sürüm `CHANGELOG.md`'de gerekçesiyle kayıtlıdır; farklı veri sürümlerinin
 sayıları birbiriyle karşılaştırılmaz. Paket `tutarlilik.py` ile belge, veri ve
 yayımlanan paket arasında tutarlılık denetiminden geçer.
@@ -303,6 +335,30 @@ The top ranks are a statistical tie; compare two models by the cluster bootstrap
 (`esli_fark`), not by interval overlap. Morphology does not scale with parameter count: 0.8–2B models at chance
 on TurkishMMLU sit in the same band as 32B models on morphology.
 
+**Chat protocol.** The same 1,836 core items are posed to chat models as a prompt: the stem and lettered candidates are given and the model writes only the letter of the correct candidate. Chat template, thinking off, greedy decoding, at most 512 tokens. The letter is read from the answer itself: a single letter or an answer that starts with one; in answers that go through the options one by one, an explicit statement such as "correct answer: C". Unreadable answers count as wrong. This mode measures choosing by following an instruction and is reported separately from the log-likelihood table.
+
+| # | model | developer | size | chat protocol | 95% CI | real stems¹ | nonce stems¹ |
+|---|---|---|---|---|---|---|---|
+| 1 | Erk Law | eCloud Tech. | 27B | **74.3** | 71.6–76.8 | 93.6 | 82.1 |
+| 2 | Erk-32B *(v2)* | eCloud Tech. | 32B | **72.4** | 69.8–74.9 | 89.0 | 77.9 |
+| 3 | Turkish-Gemma-9b-v0.1 | YTÜ COSMOS | 9B | **68.4** | 65.8–70.8 | 84.4 | 69.5 |
+| 4 | Erk-14B *(v2)* | eCloud Tech. | 14B | **67.9** | 65.4–70.3 | 82.8 | 70.3 |
+| 5 | Mizan-27B | Alican Kiraz | 27B | **67.9** | 65.3–70.3 | 80.6 | 70.9 |
+| 6 | Erk-14B *(v1)* | eCloud Tech. | 14B | **65.5** | 62.8–67.9 | 80.0 | 66.7 |
+| 7 | Qwen3-32B | Alibaba | 32B | **65.4** | 62.7–68.0 | 83.0 | 71.1 |
+| 8 | Qwen3.8-27B | Alibaba | 27B | **58.7** | 56.1–61.3 | 74.0 | 62.9 |
+| 9 | wiroai-turkish-llm-9b | WiroAI | 9B | **57.4** | 54.9–59.7 | 68.6 | 59.4 |
+| 10 | Turkish-Llama-8b-Instruct-v0.1 | YTÜ COSMOS | 8B | **51.2** | 48.6–53.7 | 63.6 | 51.8 |
+| 11 | Trendyol-LLM-7B-chat-v4.1.0 | Trendyol | 7B | **47.8** | 45.5–50.2 | 54.0 | 41.6 |
+| 12 | Trendyol-LLM-7b-chat-v1.0 | Trendyol | 7B | **36.3** | 34.1–38.4 | 39.4 | 32.1 |
+| 13 | Kumru-2B | VNGRS | 2B | **33.4** | 31.3–35.6 | 31.6 | 31.3 |
+| 14 | Turkcell-LLM-7b-v1 | Turkcell | 7B | **28.4** | 26.4–30.5 | 27.4 | 26.7 |
+
+¹ Nonce stems occur only in the noun inflection, noun buffer and suffix chain buckets; the other 11 buckets contain only real words. The real-versus-nonce comparison is made on these three buckets, 500 real and 498 nonce items.
+
+Erk Law is ahead of every model except Erk-32B v2 (paired clustered difference: vs Erk-32B v2 +1.9 [−0.2, +4.0], vs Turkish-Gemma +5.9 [+3.8, +8.1], vs Mizan-27B +6.4 [+4.2, +8.6]). Base models (no chat template) are not in this table. Mizan-27B is published only as a Q4_K_M GGUF and was measured after conversion back to full weights. Qwen3.6-27B writes long explanations even with thinking off, so most of its answers were cut off by the 512-token limit before reaching a letter; it is therefore left out. Answers and scripts: `sonuclar/sohbet/`.
+
+
 **The result does not depend on the rule.** Across 15 models `harf`, `ham` and
 `jeton` give the same ends of the ranking (top two, bottom three); `ham` sits 1–4
 and `jeton` 2–16 points lower. `pmi` and `pmi_harf` collapse to 21–51: normalising
@@ -325,6 +381,15 @@ the vocabulary kept the stem intact and states the cost of fragmentation in
 points. Under a per-token score, small whole-word-token models lose the most;
 this is why `harf` is the primary rule.
 
+### Measure and submit your own model
+
+- **lm-evaluation-harness:** the [`lm_eval_gorevi/turkmorfbench`](https://github.com/ecloudtechnology/turkmorfbench/tree/main/lm_eval_gorevi/turkmorfbench) task uses the same prompt and character normalisation.
+- **Leaderboard:** `turkmorfbench gonder` produces raw output, `turkmorfbench dogrula` checks and scores it. The rules
+  are the same for every model: [GONDERIM.md](https://github.com/ecloudtechnology/turkmorfbench/blob/main/GONDERIM.md)
+- **Gold-answer audit:** the blind audit protocol for independent experts is in
+  [denetim/PROTOKOL.md](https://github.com/ecloudtechnology/turkmorfbench/blob/main/denetim/PROTOKOL.md).
+- eCloud Tech., which maintains TurkMorfBench, also develops the Erk and Erk Law models on the leaderboard.
+
 ### Known limits
 
 - `ek_zinciri` scores ≥96% for 13 of 15 models on the 3.6 core and does not
@@ -336,7 +401,7 @@ this is why `harf` is the primary rule.
 
 ### Versions
 
-3.8.1 is the frozen release (data 3.6.0, scoring 3.7.0, interval clustering 3.8.1). Every change to data or scoring code is recorded
+The current release is 3.9.0 (data 3.6.0, scoring 3.7.0, interval clustering 3.8.1); its results are directly comparable with 3.8.1. Every change to data or scoring code is recorded
 with its rationale in `CHANGELOG.md`; figures from different data versions are not
 comparable. `tutarlilik.py` checks documentation, data and the published package
 against each other.
@@ -350,7 +415,7 @@ against each other.
   title     = {TurkMorfBench: A Diagnostic Morphology Benchmark for Turkish Language Models},
   author    = {{eCloud Tech.}},
   year      = {2026},
-  version   = {3.8.1},
+  version   = {3.9.0},
   url       = {https://github.com/ecloudtechnology/turkmorfbench},
   note      = {Data: https://huggingface.co/datasets/ecloudtech/TurkMorfBench. A paper citation will replace this entry when published.}
 }

@@ -2,6 +2,8 @@ __pycache__/
 *.pyc
 dist/
 build/
+lm_eval_gorevi/cikti/
+lm_eval_gorevi/esdeger_*.json
 *.egg-info/
 turkmorfbench_v3_tam.json
 turkmorfbench_v3_tam.jsonl

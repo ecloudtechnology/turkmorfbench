@@ -1,0 +1,29 @@
+{
+ "lm_eval": "0.4.13",
+ "veri_tipi": "float32",
+ "kosumlar": [
+  {
+   "model": "JackFram/llama-68m",
+   "add_bos_token": "True",
+   "n": 1836,
+   "n_harness": 1836,
+   "acc_referans": 0.40305010893246185,
+   "acc_harness": 0.40305010893246185,
+   "secim_farkli": 0,
+   "en_buyuk_puan_farki": 0.08149337768554688,
+   "farkli_maddeler": []
+  },
+  {
+   "model": "Qwen/Qwen3-0.6B",
+   "add_bos_token": "False",
+   "n": 1836,
+   "n_harness": 1836,
+   "acc_referans": 0.6149237472766884,
+   "acc_harness": 0.6149237472766884,
+   "secim_farkli": 0,
+   "en_buyuk_puan_farki": 0.48392709096272757,
+   "farkli_maddeler": []
+  }
+ ],
+ "not": "Boşluğun ayrı jeton olduğu maddelerde (llama-68m 219, Qwen3-0.6B 101) harness bu jetonu adaya sayar, referans saymaz; puan değişir, seçim değişmez."
+}

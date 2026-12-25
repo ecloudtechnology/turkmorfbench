@@ -8,4 +8,4 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - name: altın sınamalar
-        run: ./sinama/kos.sh
+        run: ./sinama/kos.sh && python3 sinama/gonderim_sinama.py

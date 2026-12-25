@@ -1,9 +1,13 @@
 # 3.7.0 sinir kurali: eski (ilk aday jetonu disarida) vs yeni (ortak onekten itibaren) — GPU'da hizli sinama
+# Kullanim: python sinir_sinama.py <model> [<model> ...]
+import sys
 import json, torch
 from turkmorfbench import olcum, __version__
 print("kurulu surum:", __version__)
-m = json.load(open("/ari/users/ytanis/turkmorfbench_v3_cekirdek_3.6.json")); m = m["maddeler"] if isinstance(m, dict) else m
-for ad, yol in (("Erk-14B", "/ari/users/ytanis/erk14b-gguf-kaynak"), ("kanarya-2b", "/ari/users/ytanis/tablo/kanarya-2b")):
+from turkmorfbench import veri
+m = veri.yukle("cekirdek")
+for ad in sys.argv[1:]:
+    yol = ad
     arka = olcum.Yerel(yol)
     def eski(istem, aday):
         with torch.no_grad():

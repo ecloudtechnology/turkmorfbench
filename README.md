@@ -7,7 +7,7 @@ uydurma gövde kontrolü, kova bazında teşhis, tokenizer çözümlemesi.
 
 [eCloud Tech.](https://www.e-cloud.web.tr) · code Apache-2.0 · data CC BY 4.0 ·
 [data](https://huggingface.co/datasets/ecloudtech/TurkMorfBench) ·
-[code](https://github.com/ecloudtechnology/turkmorfbench) · frozen release **3.8.1**
+[code](https://github.com/ecloudtechnology/turkmorfbench) · release **3.9.0**
 
 ```bash
 pip install turkmorfbench
@@ -204,6 +204,14 @@ gövdeyi bütün tutup tutmadığına göre ayırır ve parçalanmanın puan mal
 verir. Türkçede jeton başına bölen bir ölçüde tam sözcük jetonlu küçük modeller
 en çok kaybeder; `harf` bu yüzden birincil kuraldır.
 
+### Kendi modelinizi ölçün ve gönderin
+
+- **lm-evaluation-harness:** [`lm_eval_gorevi/turkmorfbench`](https://github.com/ecloudtechnology/turkmorfbench/tree/main/lm_eval_gorevi/turkmorfbench) görevi aynı istemi ve karakter normalleştirmesini kullanır.
+- **Liderlik tablosu:** `turkmorfbench gonder` ham çıktıyı üretir, `turkmorfbench dogrula` denetleyip puanlar. Kurallar
+  bütün modeller için aynıdır: [GONDERIM.md](https://github.com/ecloudtechnology/turkmorfbench/blob/main/GONDERIM.md)
+- **Altın cevap denetimi:** bağımsız uzmanlar için kör denetim protokolü [denetim/PROTOKOL.md](https://github.com/ecloudtechnology/turkmorfbench/blob/main/denetim/PROTOKOL.md) dosyasındadır.
+- TurkMorfBench'i sürdüren eCloud Tech., tablodaki Erk ve Erk Law modellerinin de geliştiricisidir.
+
 ### Bilinen sınırlar
 
 - `ek_zinciri` kovası 3.6 çekirdeğinde 15 modelin 13'ünde ≥%96: ayırt etmiyor.
@@ -215,7 +223,7 @@ en çok kaybeder; `harf` bu yüzden birincil kuraldır.
 
 ### Sürümler
 
-3.8.1 dondurulmuş yayın sürümüdür (veri 3.6.0, puanlama 3.7.0, güven aralığı kümelemesi 3.8.1). Veri ya da puanlama kodunu değiştiren her
+Güncel sürüm 3.9.0'dır (veri 3.6.0, puanlama 3.7.0, güven aralığı kümelemesi 3.8.1); 3.8.1 sonuçlarıyla doğrudan karşılaştırılır. Veri ya da puanlama kodunu değiştiren her
 sürüm `CHANGELOG.md`'de gerekçesiyle kayıtlıdır; farklı veri sürümlerinin
 sayıları birbiriyle karşılaştırılmaz. Paket `tutarlilik.py` ile belge, veri ve
 yayımlanan paket arasında tutarlılık denetiminden geçer.
@@ -373,6 +381,15 @@ the vocabulary kept the stem intact and states the cost of fragmentation in
 points. Under a per-token score, small whole-word-token models lose the most;
 this is why `harf` is the primary rule.
 
+### Measure and submit your own model
+
+- **lm-evaluation-harness:** the [`lm_eval_gorevi/turkmorfbench`](https://github.com/ecloudtechnology/turkmorfbench/tree/main/lm_eval_gorevi/turkmorfbench) task uses the same prompt and character normalisation.
+- **Leaderboard:** `turkmorfbench gonder` produces raw output, `turkmorfbench dogrula` checks and scores it. The rules
+  are the same for every model: [GONDERIM.md](https://github.com/ecloudtechnology/turkmorfbench/blob/main/GONDERIM.md)
+- **Gold-answer audit:** the blind audit protocol for independent experts is in
+  [denetim/PROTOKOL.md](https://github.com/ecloudtechnology/turkmorfbench/blob/main/denetim/PROTOKOL.md).
+- eCloud Tech., which maintains TurkMorfBench, also develops the Erk and Erk Law models on the leaderboard.
+
 ### Known limits
 
 - `ek_zinciri` scores ≥96% for 13 of 15 models on the 3.6 core and does not
@@ -384,7 +401,7 @@ this is why `harf` is the primary rule.
 
 ### Versions
 
-3.8.1 is the frozen release (data 3.6.0, scoring 3.7.0, interval clustering 3.8.1). Every change to data or scoring code is recorded
+The current release is 3.9.0 (data 3.6.0, scoring 3.7.0, interval clustering 3.8.1); its results are directly comparable with 3.8.1. Every change to data or scoring code is recorded
 with its rationale in `CHANGELOG.md`; figures from different data versions are not
 comparable. `tutarlilik.py` checks documentation, data and the published package
 against each other.
@@ -398,7 +415,7 @@ against each other.
   title     = {TurkMorfBench: A Diagnostic Morphology Benchmark for Turkish Language Models},
   author    = {{eCloud Tech.}},
   year      = {2026},
-  version   = {3.8.1},
+  version   = {3.9.0},
   url       = {https://github.com/ecloudtechnology/turkmorfbench},
   note      = {Data: https://huggingface.co/datasets/ecloudtech/TurkMorfBench. A paper citation will replace this entry when published.}
 }
