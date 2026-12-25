@@ -26,7 +26,7 @@ KULLANIM
 ANAHTAR SEÇENEKLERİ
     "madde"        kümeleme yok — yalnız KARŞILAŞTIRMA için, yayın için değil
     "govde"        gövde (birincil öneri)
-    "hucre"        fonolojik hücre
+    "hucre"        fonolojik hücre; hücre etiketi olmayan maddeler gövdeye göre kümelenir (3.8.1)
     "kova"         kova
     "govde_gorev"  gövde × görev ÇAPRAZ anahtarı — tek aşamalı küme bootstrap'ı, iki aşamalı
                    (hiyerarşik) yeniden örnekleme DEĞİL; küme sayısı en çok olan anahtar
@@ -45,6 +45,10 @@ def _anahtar_al(m, anahtar):
         return m.get("kova")
     if anahtar == "hucre":
         h = m.get("hucre")
+        if h is None:
+            # Hücre etiketi olmayan maddeler (istisna kovaları) gövdelerine göre
+            # kümelenir; hepsi tek bir kümeye düşerse aralık genişler ve çarpılır.
+            return ("govde", m.get("govde"))
         return tuple(h) if isinstance(h, list) else h
     if anahtar == "govde_gorev":
         return (m.get("govde"), m.get("gorev"))

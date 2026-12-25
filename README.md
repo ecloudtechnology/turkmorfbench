@@ -7,7 +7,7 @@ uydurma gövde kontrolü, kova bazında teşhis, tokenizer çözümlemesi.
 
 [eCloud Tech.](https://www.e-cloud.web.tr) · code Apache-2.0 · data CC BY 4.0 ·
 [data](https://huggingface.co/datasets/ecloudtech/TurkMorfBench) ·
-[code](https://github.com/ecloudtechnology/turkmorfbench) · frozen release **3.8.0**
+[code](https://github.com/ecloudtechnology/turkmorfbench) · frozen release **3.8.1**
 
 ```bash
 pip install turkmorfbench
@@ -66,16 +66,17 @@ kova dengelidir; tam kümenin yansız tahmini değildir, ikisi karşılaştırı
 
 **Uydurma (wug) gövdeler.** Gerçek kelimede doğru eki üretmek ezberle mümkündür;
 *zakak*, *vısep* gibi gövdeler hiçbir külliyatta geçmez, doğru ek ancak kuralla
-üretilir. Kıyas her ses ortamında gerçek ve uydurma gövdeyi yan yana koyar.
+üretilir. Kıyas gerçek ve uydurma gövdeyi aynı ses ortamlarında yan yana koyar; Türkçede gerçek kelimesi bulunmayan ortamları uydurma gövdeler doldurur.
 
 **Tasarlanmış kapsam.** Ek seçimini belirleyen eksenler önce çaprazlanır — son
 ünlü (8) × son ses sınıfı (8) × hece sayısı (3) × iç uyum (2) = **320 hücre** —
-gövdeler sonra bu hücreleri doldurmak için üretilir. 33 hücrede Türkçede gerçek
-kelime yoktur; kıyas oraları da sınar.
+gövdeler sonra bu hücreleri doldurmak için üretilir; düzeltme imli ünlüler (â, î, û)
+120 hücre daha ekler. 320 hücrenin 39'unda Türkçede gerçek kelime yoktur; kıyas
+oraları uydurma gövdelerle sınar.
 
 **Altın veri.** Kural motorundan gelir, hiçbir aşamada bir dil modelinden gelmez.
 Sözlüksel düzensizlik bayrakları [Zemberek](https://github.com/ahmetaa/zemberek-nlp)
-sözlüğünden alınır (Apache-2.0); çözümleyicisi kullanılmaz. Motorun 282 elle
+sözlüğünden alınır (Apache-2.0); çözümleyicisi kullanılmaz. Motorun 270 elle
 yazılmış altın iddiası vardır ve hepsi geçer. Üç istisna kovasının (ünlü düşmesi,
 uyum kırıcı, ikizleşme) **283 maddesinin tamamının** altını [TDK Güncel Türkçe Sözlük](https://sozluk.gov.tr)
 ile birebir doğrulanmıştır; TDK'nın biçim vermediği ya da birden fazla biçim
@@ -98,8 +99,8 @@ madde kimliğinden türetilen bir sırayla karıştırılmıştır (`altin_sira`
 bölünmesiyle puanlanır (`harf`). Karakter sayısı tokenizer'dan bağımsızdır; jeton
 sayısına bölmek, kelimeyi kaç parçaya böldüğüne göre modelleri farklı cezalandırır.
 Kural, uzunluk yanlılığına göre seçilmiştir: adayların uzunluğu farklı olan
-maddelerde altın %29,9 oranında en kısadır, `harf` %39–43 oranında en kısayı
-seçer; kalan yanlılık raporlanır, gizlenmez. Yerel ve uzak arka uç aynı jeton
+çekirdek maddelerde altın %37,4 oranında en kısadır, `harf` 17 modelde %39,7–45,6
+oranında en kısayı seçer; kalan yanlılık raporlanır, gizlenmez. Yerel ve uzak arka uç aynı jeton
 sınırı kuralını uygular; uzak uç `/v1/completions` yanıtında `text_offset`
 döndürmek zorundadır, yoksa ölçüm durur.
 
@@ -111,7 +112,7 @@ yönünün kuraldan kurala değişip değişmediği raporlanır.
 **Güven aralığı.** 466.517 madde 466.517 bağımsız gözlem değildir: bir gövde
 onlarca madde doğurur, bir fonolojik hücre yüzlerce gövdeyi aynı kurala bağlar.
 `turkmorfbench.istatistik` yeniden örnekleme birimini maddeden **kümeye** taşır
-(gövde: 32.140 küme · fonolojik hücre: 441 küme) ve her koşumda tasarım etkisini
+(gövde: 32.140 küme · fonolojik hücre: 440 hücre, hücresiz maddeler gövdeye göre; toplam 5.147 küme) ve her koşumda tasarım etkisini
 ölçüp bildirir. İki model, ayrı aralıkların çakışmasına bakılarak değil, eşli
 farkın kümeli önyüklemesiyle karşılaştırılır (`esli_fark`).
 
@@ -126,32 +127,32 @@ print(rapor(karsilastir(bilesen_topla(arka_a, maddeler), bilesen_topla(arka_b, m
 ### Bulgular
 
 **Gerçek ile uydurma gövde arasında 22–32 puan.** Modeller ekleri büyük ölçüde
-kuraldan değil sözlüksel komşuluktan üretiyor. Gerçek kelimenin bulunmadığı 33
-hücrede fark, ses bileşimi eşleştirildikten sonra bile 22–23 puandır.
+kuraldan değil sözlüksel komşuluktan üretiyor. Gerçek kelimenin bulunmadığı
+hücrelerde fark, ses bileşimi eşleştirildikten sonra bile 22–23 puandır.
 
-**Liderlik tablosu.** 3.6 çekirdeği (1.836 madde), `harf` kuralı, hücre kümeli %95 güven aralığı, tek sabit betik, bf16, şık sırası
+**Liderlik tablosu.** 3.6 çekirdeği (1.836 madde), `harf` kuralı, hücre kümeli %95 güven aralığı (hücre etiketi olmayan maddeler gövdeye göre kümelenir), tek sabit betik, bf16, şık sırası
 dondurulmuş. TurkishMMLU: aynı sabit betikle 652 temiz soru (beş şık, şans %20). Erk modelleri bu kıyasın teşhis
 çıktısıyla iyileştirildi; diğer modeller yayımlandıkları hâliyle ölçüldü.
 
 | # | model | geliştiren | boyut | TurkMorfBench | %95 GA | TurkishMMLU |
 |---|---|---|---|---|---|---|
-| 1 | Erk-14B *(v2)* | eCloud Tech. | 14B | **80,0** | 75,8–88,3 | 66,9 |
-| 2 | turkish-gpt2-large | YTÜ COSMOS | 0,8B | **79,1** | 76,9–81,8 | 18,4 |
-| 3 | kanarya-2b | Asafaya | 2B | **78,4** | 76,4–83,3 | 22,9 |
-| 4 | Erk-32B *(v2)* | eCloud Tech. | 32B | **76,5** | 71,0–87,3 | 71,5 |
-| 5 | Kumru-2B-Base | VNGRS | 2B | **76,2** | 72,6–77,8 | 17,0 |
-| 6 | Kumru-2B | VNGRS | 2B | **76,2** | 74,0–78,7 | 19,6 |
-| 7 | Turkcell-LLM-7b-v1 | Turkcell | 7B | **76,0** | 74,2–80,5 | 26,4 |
-| 8 | Erk-14B *(v1)* | eCloud Tech. | 14B | **75,4** | 70,0–86,0 | 67,2 |
-| 9 | Qwen3.8-27B (taban) | Alibaba | 27B | **75,4** | 71,3–83,9 | 70,2 |
-| 10 | Turkish-Gemma-9b-v0.1 | YTÜ COSMOS | 9B | **75,2** | 69,8–85,7 | 60,3 |
-| 11 | Erk-32B *(v1)* | eCloud Tech. | 32B | **74,9** | 69,2–86,1 | 71,0 |
-| 12 | wiroai-turkish-llm-9b | WiroAI | 9B | **74,6** | 70,4–83,1 | 45,7 |
-| 13 | Trendyol-LLM-7B-chat-v4.1.0 | Trendyol | 7B | **73,5** | 71,0–79,2 | 50,0 |
-| 14 | Qwen3-32B (taban) | Alibaba | 32B | **73,4** | 67,8–84,3 | 67,6 |
-| 15 | Turkish-Llama-8b-v0.1 | YTÜ COSMOS | 8B | **72,0** | 68,8–79,0 | 35,0 |
-| 16 | Turkish-Llama-8b-Instruct-v0.1 | YTÜ COSMOS | 8B | **70,2** | 65,4–79,9 | 42,2 |
-| 17 | Trendyol-LLM-7b-chat-v1.0 | Trendyol | 7B | **67,6** | 65,3–73,3 | 29,9 |
+| 1 | Erk-14B *(v2)* | eCloud Tech. | 14B | **80,0** | 77,6–82,1 | 66,9 |
+| 2 | turkish-gpt2-large | YTÜ COSMOS | 0,8B | **79,1** | 77,0–81,2 | 18,4 |
+| 3 | kanarya-2b | Asafaya | 2B | **78,4** | 76,2–80,5 | 22,9 |
+| 4 | Erk-32B *(v2)* | eCloud Tech. | 32B | **76,5** | 73,8–79,0 | 71,5 |
+| 5 | Kumru-2B-Base | VNGRS | 2B | **76,2** | 74,1–78,3 | 17,0 |
+| 6 | Kumru-2B | VNGRS | 2B | **76,2** | 74,0–78,3 | 19,6 |
+| 7 | Turkcell-LLM-7b-v1 | Turkcell | 7B | **76,0** | 73,8–78,3 | 26,4 |
+| 8 | Erk-14B *(v1)* | eCloud Tech. | 14B | **75,4** | 72,8–77,9 | 67,2 |
+| 9 | Qwen3.8-27B (taban) | Alibaba | 27B | **75,4** | 73,1–77,8 | 70,2 |
+| 10 | Turkish-Gemma-9b-v0.1 | YTÜ COSMOS | 9B | **75,2** | 72,7–77,7 | 60,3 |
+| 11 | Erk-32B *(v1)* | eCloud Tech. | 32B | **74,9** | 72,3–77,5 | 71,0 |
+| 12 | wiroai-turkish-llm-9b | WiroAI | 9B | **74,6** | 72,3–77,0 | 45,7 |
+| 13 | Trendyol-LLM-7B-chat-v4.1.0 | Trendyol | 7B | **73,5** | 71,0–75,9 | 50,0 |
+| 14 | Qwen3-32B (taban) | Alibaba | 32B | **73,4** | 70,7–75,9 | 67,6 |
+| 15 | Turkish-Llama-8b-v0.1 | YTÜ COSMOS | 8B | **72,0** | 69,5–74,3 | 35,0 |
+| 16 | Turkish-Llama-8b-Instruct-v0.1 | YTÜ COSMOS | 8B | **70,2** | 67,5–72,7 | 42,2 |
+| 17 | Trendyol-LLM-7b-chat-v1.0 | Trendyol | 7B | **67,6** | 65,2–69,9 | 29,9 |
 
 İlk sıralar istatistiksel olarak beraberlik bandındadır; iki modeli karşılaştırırken aralıkların çakışmasına
 değil, eşli farkın kümeli önyüklemesine bakılır (`esli_fark`). Morfoloji parametre sayısıyla ölçeklenmez:
@@ -162,11 +163,11 @@ verir (ilk iki ve son üç sıra aynı); `ham` 1–4, `jeton` 2–16 puan aşağ
 `pmi` ve `pmi_harf` 21–51 aralığına çöker: koşulsuz olasılıkla normalleştirmek,
 ortak gövdeyi paylaşan adaylar arasındaki ayrımı yok eder; bu iki kural görev için
 uygun değildir ve pakette okuyucunun görmesi için durur. Tasarım etkisi modelden
-modele 1,2× ile 4,1× arasındadır.
+modele 1,1× ile 1,3× arasındadır.
 
-**İnsan tavanı: %78,2 [%70,4 – %83,2].** Aynı maddeler ana dili Türkçe olan
+**İnsan tavanı: %79,1 [%75,5 – %82,5].** Aynı maddeler ana dili Türkçe olan
 kişilere [morf.e-cloud.web.tr](https://morf.e-cloud.web.tr) üzerinden sorulur;
-6 geçerli değerlendirici, 560 yargı, hücre kümeli aralık; toplama sürüyor.
+6 geçerli değerlendirici, 592 yargı, hücre kümeli aralık; toplama sürüyor.
 Katılımcı taraması önceden yazılı üç ölçütle yapılır ve sonuca bakılarak
 değiştirilmez: en az 10 cevap, soru başına medyan süre ≥ 3 s, kendi şans
 düzeyini tek yönlü binom testiyle (α = 0,001) geçme. 12 katılımcının 6'sı bu
@@ -186,11 +187,11 @@ en çok kaybeder; `harf` bu yüzden birincil kuraldır.
   uyuşmayan dilbilgisel zincirler olacak.
 - `istisna_kaynastirma_istisna` iki maddedir (suyu, neyi); tek başına yorumlanmaz.
 - İnsan tavanı ön okumadır; uydurma gövdede insan performansı için henüz iddia yok.
-- Puanlama kuralının kalan uzunluk yanlılığı (%39–43, hedef %29,9) raporlanır.
+- Puanlama kuralının kalan uzunluk yanlılığı (%39,7–45,6, altında %37,4) raporlanır.
 
 ### Sürümler
 
-3.8.0 dondurulmuş yayın sürümüdür (veri 3.6.0, puanlama 3.7.0). Veri ya da puanlama kodunu değiştiren her
+3.8.1 dondurulmuş yayın sürümüdür (veri 3.6.0, puanlama 3.7.0, güven aralığı kümelemesi 3.8.1). Veri ya da puanlama kodunu değiştiren her
 sürüm `CHANGELOG.md`'de gerekçesiyle kayıtlıdır; farklı veri sürümlerinin
 sayıları birbiriyle karşılaştırılmaz. Paket `tutarlilik.py` ile belge, veri ve
 yayımlanan paket arasında tutarlılık denetiminden geçer.
@@ -215,17 +216,19 @@ the two.
 ### Design
 
 **Nonce (wug) stems.** A real word can be inflected from memory; *zakak* or
-*vısep* appear in no corpus and can only be inflected from the rule. Every
-phonological environment carries both real and nonce stems.
+*vısep* appear in no corpus and can only be inflected from the rule. Real and
+nonce stems sit side by side in the same phonological environments; where
+Turkish has no real word, nonce stems fill the environment.
 
 **Designed coverage.** The axes that determine suffix selection are crossed
 first — final vowel (8) × final-sound class (8) × syllable count (3) × internal
-harmony (2) = **320 cells** — and stems are generated to fill them. 33 cells
-contain no real Turkish word; the benchmark tests them anyway.
+harmony (2) = **320 cells** — and stems are generated to fill them; circumflex vowels (â, î, û) add 120
+more cells. 39 of the 320 cells contain no real Turkish word; the benchmark
+tests them with nonce stems.
 
 **Gold data.** Generated by the rule engine, never by a language model. Lexical
 irregularity flags come from the [Zemberek](https://github.com/ahmetaa/zemberek-nlp)
-dictionary (Apache-2.0); its analyser is not used. The engine carries 282
+dictionary (Apache-2.0); its analyser is not used. The engine carries 270
 hand-written gold assertions, all passing. All 283 items of the three
 exception buckets (vowel drop, inverse harmony, consonant doubling) are verified
 character-for-character against the [TDK dictionary](https://sozluk.gov.tr);
@@ -247,8 +250,9 @@ secondary and reports "unreadable" separately from "wrong".
 **Scoring.** A candidate is scored by the sum of `log P(candidate | prompt)`
 divided by its **character count** (`harf`). Characters are tokenizer-independent;
 dividing by tokens penalises models by how many pieces they cut a word into. The
-rule was chosen for length bias: the gold is the shortest candidate in 29.9% of
-items with unequal lengths, and `harf` picks the shortest 39–43% of the time; the
+rule was chosen for length bias: the gold is the shortest candidate in 37.4% of
+core items with unequal lengths, and `harf` picks the shortest 39.7–45.6% of the
+time across 17 models; the
 residual bias is reported, not hidden. Local and remote backends apply the same
 token-boundary rule; a remote `/v1/completions` endpoint must return
 `text_offset`, otherwise measurement stops.
@@ -261,39 +265,39 @@ reports whether the sign of the difference changes from rule to rule.
 **Confidence intervals.** 466,517 items are not 466,517 independent observations:
 a stem yields dozens of items and a phonological cell binds hundreds of stems to
 one rule. `turkmorfbench.istatistik` moves the resampling unit to the **cluster**
-(stem: 32,140 clusters · phonological cell: 441) and measures the design effect
+(stem: 32,140 clusters · phonological cell: 440 cells, with unlabelled items clustered by stem; 5,147 clusters in all) and measures the design effect
 on every run. Two models are compared by a cluster bootstrap of the paired
 difference (`esli_fark`), not by overlap of separate intervals.
 
 ### Findings
 
 **22–32 points between real and nonce stems.** Models inflect largely from
-lexical neighbourhood, not from the rule. In the 33 cells with no real word the
+lexical neighbourhood, not from the rule. In the cells with no real word the
 gap is 22–23 points even after matching phonological composition.
 
-**Leaderboard.** 3.6 core (1,836 items), `harf` rule, cell-clustered 95% CI, one pinned script, bf16, option order frozen.
+**Leaderboard.** 3.6 core (1,836 items), `harf` rule, cell-clustered 95% CI (items without a cell label are clustered by stem), one pinned script, bf16, option order frozen.
 TurkishMMLU: the same pinned script on 652 clean questions (five-way, chance 20%). Erk models were improved
 using this benchmark's diagnostic output; the other models were measured as published.
 
 | # | model | developer | size | TurkMorfBench | %95 CI | TurkishMMLU |
 |---|---|---|---|---|---|---|
-| 1 | Erk-14B *(v2)* | eCloud Tech. | 14B | **80.0** | 75.8–88.3 | 66.9 |
-| 2 | turkish-gpt2-large | YTÜ COSMOS | 0,8B | **79.1** | 76.9–81.8 | 18.4 |
-| 3 | kanarya-2b | Asafaya | 2B | **78.4** | 76.4–83.3 | 22.9 |
-| 4 | Erk-32B *(v2)* | eCloud Tech. | 32B | **76.5** | 71.0–87.3 | 71.5 |
-| 5 | Kumru-2B-Base | VNGRS | 2B | **76.2** | 72.6–77.8 | 17.0 |
-| 6 | Kumru-2B | VNGRS | 2B | **76.2** | 74.0–78.7 | 19.6 |
-| 7 | Turkcell-LLM-7b-v1 | Turkcell | 7B | **76.0** | 74.2–80.5 | 26.4 |
-| 8 | Erk-14B *(v1)* | eCloud Tech. | 14B | **75.4** | 70.0–86.0 | 67.2 |
-| 9 | Qwen3.8-27B (taban) | Alibaba | 27B | **75.4** | 71.3–83.9 | 70.2 |
-| 10 | Turkish-Gemma-9b-v0.1 | YTÜ COSMOS | 9B | **75.2** | 69.8–85.7 | 60.3 |
-| 11 | Erk-32B *(v1)* | eCloud Tech. | 32B | **74.9** | 69.2–86.1 | 71.0 |
-| 12 | wiroai-turkish-llm-9b | WiroAI | 9B | **74.6** | 70.4–83.1 | 45.7 |
-| 13 | Trendyol-LLM-7B-chat-v4.1.0 | Trendyol | 7B | **73.5** | 71.0–79.2 | 50.0 |
-| 14 | Qwen3-32B (taban) | Alibaba | 32B | **73.4** | 67.8–84.3 | 67.6 |
-| 15 | Turkish-Llama-8b-v0.1 | YTÜ COSMOS | 8B | **72.0** | 68.8–79.0 | 35.0 |
-| 16 | Turkish-Llama-8b-Instruct-v0.1 | YTÜ COSMOS | 8B | **70.2** | 65.4–79.9 | 42.2 |
-| 17 | Trendyol-LLM-7b-chat-v1.0 | Trendyol | 7B | **67.6** | 65.3–73.3 | 29.9 |
+| 1 | Erk-14B *(v2)* | eCloud Tech. | 14B | **80.0** | 77.6–82.1 | 66.9 |
+| 2 | turkish-gpt2-large | YTÜ COSMOS | 0,8B | **79.1** | 77.0–81.2 | 18.4 |
+| 3 | kanarya-2b | Asafaya | 2B | **78.4** | 76.2–80.5 | 22.9 |
+| 4 | Erk-32B *(v2)* | eCloud Tech. | 32B | **76.5** | 73.8–79.0 | 71.5 |
+| 5 | Kumru-2B-Base | VNGRS | 2B | **76.2** | 74.1–78.3 | 17.0 |
+| 6 | Kumru-2B | VNGRS | 2B | **76.2** | 74.0–78.3 | 19.6 |
+| 7 | Turkcell-LLM-7b-v1 | Turkcell | 7B | **76.0** | 73.8–78.3 | 26.4 |
+| 8 | Erk-14B *(v1)* | eCloud Tech. | 14B | **75.4** | 72.8–77.9 | 67.2 |
+| 9 | Qwen3.8-27B (taban) | Alibaba | 27B | **75.4** | 73.1–77.8 | 70.2 |
+| 10 | Turkish-Gemma-9b-v0.1 | YTÜ COSMOS | 9B | **75.2** | 72.7–77.7 | 60.3 |
+| 11 | Erk-32B *(v1)* | eCloud Tech. | 32B | **74.9** | 72.3–77.5 | 71.0 |
+| 12 | wiroai-turkish-llm-9b | WiroAI | 9B | **74.6** | 72.3–77.0 | 45.7 |
+| 13 | Trendyol-LLM-7B-chat-v4.1.0 | Trendyol | 7B | **73.5** | 71.0–75.9 | 50.0 |
+| 14 | Qwen3-32B (taban) | Alibaba | 32B | **73.4** | 70.7–75.9 | 67.6 |
+| 15 | Turkish-Llama-8b-v0.1 | YTÜ COSMOS | 8B | **72.0** | 69.5–74.3 | 35.0 |
+| 16 | Turkish-Llama-8b-Instruct-v0.1 | YTÜ COSMOS | 8B | **70.2** | 67.5–72.7 | 42.2 |
+| 17 | Trendyol-LLM-7b-chat-v1.0 | Trendyol | 7B | **67.6** | 65.2–69.9 | 29.9 |
 
 The top ranks are a statistical tie; compare two models by the cluster bootstrap of the paired difference
 (`esli_fark`), not by interval overlap. Morphology does not scale with parameter count: 0.8–2B models at chance
@@ -304,10 +308,10 @@ on TurkishMMLU sit in the same band as 32B models on morphology.
 and `jeton` 2–16 points lower. `pmi` and `pmi_harf` collapse to 21–51: normalising
 by the unconditional probability erases the distinction between candidates that
 share a stem; they are unsuitable for this task and stay in the package so
-readers can see it. The design effect ranges from 1.2× to 4.1× across models.
+readers can see it. The design effect ranges from 1.1× to 1.3× across models.
 
-**Human ceiling: 78.2% [70.4 – 83.2].** The same items are put to native speakers
-at [morf.e-cloud.web.tr](https://morf.e-cloud.web.tr); 6 valid raters, 560
+**Human ceiling: 79.1% [75.5 – 82.5].** The same items are put to native speakers
+at [morf.e-cloud.web.tr](https://morf.e-cloud.web.tr); 6 valid raters, 592
 judgments, cell-clustered interval, collection ongoing. Raters are screened by
 three criteria fixed in advance and never adjusted after seeing the result: at
 least 10 answers, median time per question ≥ 3 s, and accuracy above the rater's
@@ -328,11 +332,11 @@ this is why `harf` is the primary rule.
   use grammatical chains that disagree with the context as distractors.
 - `istisna_kaynastirma_istisna` has two items (suyu, neyi); not interpreted alone.
 - The human ceiling is a preliminary reading; no claim yet on nonce stems.
-- The residual length bias of the scoring rule (39–43% vs 29.9%) is reported.
+- The residual length bias of the scoring rule (39.7–45.6% vs 37.4%) is reported.
 
 ### Versions
 
-3.8.0 is the frozen release (data 3.6.0, scoring 3.7.0). Every change to data or scoring code is recorded
+3.8.1 is the frozen release (data 3.6.0, scoring 3.7.0, interval clustering 3.8.1). Every change to data or scoring code is recorded
 with its rationale in `CHANGELOG.md`; figures from different data versions are not
 comparable. `tutarlilik.py` checks documentation, data and the published package
 against each other.
@@ -346,7 +350,7 @@ against each other.
   title     = {TurkMorfBench: A Diagnostic Morphology Benchmark for Turkish Language Models},
   author    = {{eCloud Tech.}},
   year      = {2026},
-  version   = {3.8.0},
+  version   = {3.8.1},
   url       = {https://github.com/ecloudtechnology/turkmorfbench},
   note      = {Data: https://huggingface.co/datasets/ecloudtech/TurkMorfBench. A paper citation will replace this entry when published.}
 }

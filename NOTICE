@@ -11,5 +11,5 @@ This product uses the Zemberek dictionary for lexical irregularity flags
 (Apache-2.0). Zemberek's morphological ANALYSER is not used — only the
 human-annotated irregularity flags in its dictionary files.
 
-Kod / Code: Apache-2.0
-Veri / Data: CC BY 4.0
+Kod / Code: Apache-2.0 (LICENSE)
+Veri / Data: CC BY 4.0 (LICENSE-DATA)
