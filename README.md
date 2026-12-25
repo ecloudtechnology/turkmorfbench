@@ -158,6 +158,28 @@ dondurulmuş. TurkishMMLU: aynı sabit betikle 652 temiz soru (beş şık, şans
 değil, eşli farkın kümeli önyüklemesine bakılır (`esli_fark`). Morfoloji parametre sayısıyla ölçeklenmez:
 TurkishMMLU'da şans düzeyindeki 0,8–2B modeller morfolojide 32B modellerle aynı banttadır.
 
+**Sohbet protokolü.** Aynı 1.836 çekirdek madde, sohbet modellerine istem olarak sorulur: gövde ve harfli adaylar verilir, model yalnız doğru adayın harfini yazar. Sohbet şablonu, düşünme kapalı, açgözlü çözme, en fazla 512 jeton. Harf, cevabın kendisinden okunur: tek harf ya da harfle başlayan cevap; şıkları tek tek inceleyen cevapta "doğru cevap: C" gibi açık ifade. Okunamayan cevap yanlış sayılır. Bu kip modelin talimata uyarak seçim yapma becerisini ölçer; log-olasılık tablosundan ayrı raporlanır.
+
+| # | model | geliştiren | boyut | sohbet protokolü | %95 GA | gerçek gövde | uydurma gövde |
+|---|---|---|---|---|---|---|---|
+| 1 | Erk Law | eCloud Tech. | 27B | **74,3** | 71,6–76,8 | 71,4 | 82,1 |
+| 2 | Erk-32B *(v2)* | eCloud Tech. | 32B | **72,4** | 69,8–74,9 | 70,3 | 77,9 |
+| 3 | Turkish-Gemma-9b-v0.1 | YTÜ COSMOS | 9B | **68,4** | 65,8–70,8 | 67,9 | 69,5 |
+| 4 | Erk-14B *(v2)* | eCloud Tech. | 14B | **67,9** | 65,4–70,3 | 67,0 | 70,3 |
+| 5 | Mizan-27B | Alican Kiraz | 27B | **67,9** | 65,3–70,3 | 66,7 | 70,9 |
+| 6 | Erk-14B *(v1)* | eCloud Tech. | 14B | **65,5** | 62,8–67,9 | 65,0 | 66,7 |
+| 7 | Qwen3-32B | Alibaba | 32B | **65,4** | 62,7–68,0 | 63,3 | 71,1 |
+| 8 | Qwen3.8-27B | Alibaba | 27B | **58,7** | 56,1–61,3 | 57,2 | 62,9 |
+| 9 | wiroai-turkish-llm-9b | WiroAI | 9B | **57,4** | 54,9–59,7 | 56,6 | 59,4 |
+| 10 | Turkish-Llama-8b-Instruct-v0.1 | YTÜ COSMOS | 8B | **51,2** | 48,6–53,7 | 51,0 | 51,8 |
+| 11 | Trendyol-LLM-7B-chat-v4.1.0 | Trendyol | 7B | **47,8** | 45,5–50,2 | 50,1 | 41,6 |
+| 12 | Trendyol-LLM-7b-chat-v1.0 | Trendyol | 7B | **36,3** | 34,1–38,4 | 37,8 | 32,1 |
+| 13 | Kumru-2B | VNGRS | 2B | **33,4** | 31,3–35,6 | 34,2 | 31,3 |
+| 14 | Turkcell-LLM-7b-v1 | Turkcell | 7B | **28,4** | 26,4–30,5 | 29,0 | 26,7 |
+
+Erk Law, Erk-32B v2 dışındaki her modelin önündedir (eşli kümeli fark, Erk-32B v2 ile +1,9 [−0,2; +4,0], Turkish-Gemma ile +5,9 [+3,8; +8,1], Mizan-27B ile +6,4 [+4,2; +8,6]). Taban modeller (sohbet şablonu yok) bu tabloda yer almaz. Mizan-27B yalnız Q4_K_M GGUF olarak yayımlandığı için tam ağırlığa geri çevrilerek ölçüldü. Qwen3.6-27B düşünme kapalıyken de uzun açıklama yazdığından 512 jetonluk sınırda cevaplarının çoğu harfe ulaşmadan kesildi; bu yüzden tabloya alınmadı. Cevaplar ve betikler: `sonuclar/sohbet/`.
+
+
 **Sonuç kurala bağlı değil.** 15 modelde `harf`, `ham` ve `jeton` aynı uçları
 verir (ilk iki ve son üç sıra aynı); `ham` 1–4, `jeton` 2–16 puan aşağıda kalır.
 `pmi` ve `pmi_harf` 21–51 aralığına çöker: koşulsuz olasılıkla normalleştirmek,
@@ -302,6 +324,28 @@ using this benchmark's diagnostic output; the other models were measured as publ
 The top ranks are a statistical tie; compare two models by the cluster bootstrap of the paired difference
 (`esli_fark`), not by interval overlap. Morphology does not scale with parameter count: 0.8–2B models at chance
 on TurkishMMLU sit in the same band as 32B models on morphology.
+
+**Chat protocol.** The same 1,836 core items are posed to chat models as a prompt: the stem and lettered candidates are given and the model writes only the letter of the correct candidate. Chat template, thinking off, greedy decoding, at most 512 tokens. The letter is read from the answer itself: a single letter or an answer that starts with one; in answers that go through the options one by one, an explicit statement such as "correct answer: C". Unreadable answers count as wrong. This mode measures choosing by following an instruction and is reported separately from the log-likelihood table.
+
+| # | model | developer | size | chat protocol | 95% CI | real stems | nonce stems |
+|---|---|---|---|---|---|---|---|
+| 1 | Erk Law | eCloud Tech. | 27B | **74.3** | 71.6–76.8 | 71.4 | 82.1 |
+| 2 | Erk-32B *(v2)* | eCloud Tech. | 32B | **72.4** | 69.8–74.9 | 70.3 | 77.9 |
+| 3 | Turkish-Gemma-9b-v0.1 | YTÜ COSMOS | 9B | **68.4** | 65.8–70.8 | 67.9 | 69.5 |
+| 4 | Erk-14B *(v2)* | eCloud Tech. | 14B | **67.9** | 65.4–70.3 | 67.0 | 70.3 |
+| 5 | Mizan-27B | Alican Kiraz | 27B | **67.9** | 65.3–70.3 | 66.7 | 70.9 |
+| 6 | Erk-14B *(v1)* | eCloud Tech. | 14B | **65.5** | 62.8–67.9 | 65.0 | 66.7 |
+| 7 | Qwen3-32B | Alibaba | 32B | **65.4** | 62.7–68.0 | 63.3 | 71.1 |
+| 8 | Qwen3.8-27B | Alibaba | 27B | **58.7** | 56.1–61.3 | 57.2 | 62.9 |
+| 9 | wiroai-turkish-llm-9b | WiroAI | 9B | **57.4** | 54.9–59.7 | 56.6 | 59.4 |
+| 10 | Turkish-Llama-8b-Instruct-v0.1 | YTÜ COSMOS | 8B | **51.2** | 48.6–53.7 | 51.0 | 51.8 |
+| 11 | Trendyol-LLM-7B-chat-v4.1.0 | Trendyol | 7B | **47.8** | 45.5–50.2 | 50.1 | 41.6 |
+| 12 | Trendyol-LLM-7b-chat-v1.0 | Trendyol | 7B | **36.3** | 34.1–38.4 | 37.8 | 32.1 |
+| 13 | Kumru-2B | VNGRS | 2B | **33.4** | 31.3–35.6 | 34.2 | 31.3 |
+| 14 | Turkcell-LLM-7b-v1 | Turkcell | 7B | **28.4** | 26.4–30.5 | 29.0 | 26.7 |
+
+Erk Law is ahead of every model except Erk-32B v2 (paired clustered difference: vs Erk-32B v2 +1.9 [−0.2, +4.0], vs Turkish-Gemma +5.9 [+3.8, +8.1], vs Mizan-27B +6.4 [+4.2, +8.6]). Base models (no chat template) are not in this table. Mizan-27B is published only as a Q4_K_M GGUF and was measured after conversion back to full weights. Qwen3.6-27B writes long explanations even with thinking off, so most of its answers were cut off by the 512-token limit before reaching a letter; it is therefore left out. Answers and scripts: `sonuclar/sohbet/`.
+
 
 **The result does not depend on the rule.** Across 15 models `harf`, `ham` and
 `jeton` give the same ends of the ranking (top two, bottom three); `ham` sits 1–4
