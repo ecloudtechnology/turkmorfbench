@@ -7,7 +7,8 @@ uydurma gövde kontrolü, kova bazında teşhis, tokenizer çözümlemesi.
 
 [eCloud Tech.](https://www.e-cloud.web.tr) · code Apache-2.0 · data CC BY 4.0 ·
 [data](https://huggingface.co/datasets/ecloudtech/TurkMorfBench) ·
-[code](https://github.com/ecloudtechnology/turkmorfbench) · release **3.9.0**
+[code](https://github.com/ecloudtechnology/turkmorfbench) · release **3.9.0** ·
+DOI [10.5281/zenodo.25641463](https://doi.org/10.5281/zenodo.25641463)
 
 ```bash
 pip install turkmorfbench
@@ -416,6 +417,7 @@ against each other.
   author    = {{eCloud Tech.}},
   year      = {2026},
   version   = {3.9.0},
+  doi       = {10.5281/zenodo.25641463},
   url       = {https://github.com/ecloudtechnology/turkmorfbench},
   note      = {Data: https://huggingface.co/datasets/ecloudtech/TurkMorfBench. A paper citation will replace this entry when published.}
 }

@@ -1,4 +1,5 @@
-cff-version: 1.2.0
+cff-doi: 10.5281/zenodo.25641463
+version: 1.2.0
 message: "If you use TurkMorfBench, please cite it as below. A paper citation will replace this entry when published."
 title: "TurkMorfBench: A Diagnostic Morphology Benchmark for Turkish Language Models"
 type: software
