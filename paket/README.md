@@ -11,7 +11,8 @@ uydurma gövde kontrolü, kova bazında teşhis, tokenizer çözümlemesi.
 DOI [10.5281/zenodo.25641463](https://doi.org/10.5281/zenodo.25641463)
 
 ```bash
-pip install turkmorfbench
+pip install turkmorfbench                                  # API endpoint / API uç noktası
+pip install turkmorfbench torch transformers accelerate    # local weights / yerel model
 
 turkmorfbench olc --model ecloudtech/Erk-32B                          # local weights
 turkmorfbench olc --uc http://localhost:8000/v1 --model my-model     # OpenAI-compatible endpoint

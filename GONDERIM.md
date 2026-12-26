@@ -10,9 +10,12 @@ bütün modeller için aynıdır.
 **Log-olasılık protokolü (`harf`)**
 
 ```bash
-pip install turkmorfbench
+pip install turkmorfbench torch transformers accelerate
 turkmorfbench gonder --model kurum/model --klasor gonderim/
 ```
+
+Model bir API uç noktasındaysa (`--uc`) yalnız `pip install turkmorfbench` yeterlidir. Yerel koşumda bazı
+jetonlayıcılar ayrıca `sentencepiece` ve `protobuf` ister.
 
 Varsayılan veri tipi float32'dir; büyük modeller için `--dtype bfloat16` verin ve `ayar` alanında belirtin. Kesilen
 koşum aynı komutla kaldığı yerden sürer. Koşum ayarları `gonderim/kosum.json` dosyasına yazılır; onu da gönderin.
@@ -66,9 +69,11 @@ Dosyayı `gzip` ile sıkıştırabilirsiniz (`cikti.jsonl.gz`).
 Anyone can submit results for their own model or for any public model. The same rules apply to every model,
 including ours.
 
-1. **Produce raw output.** Log-likelihood protocol: `turkmorfbench gonder --model org/model --klasor submission/`,
-   (float32 by default; pass `--dtype bfloat16` for large models; an interrupted run resumes; include `kosum.json` in the submission),
-   or run the [lm-evaluation-harness task](lm_eval_gorevi/turkmorfbench/README.md) with `--log_samples` and copy the
+1. **Produce raw output.** Log-likelihood protocol: `pip install turkmorfbench torch transformers accelerate`, then
+   `turkmorfbench gonder --model org/model --klasor submission/`
+   (float32 by default; pass `--dtype bfloat16` for large models; an interrupted run resumes; include `kosum.json` in the submission).
+   For a model behind an API endpoint (`--uc`), `pip install turkmorfbench` is enough. For local runs,
+   some tokenizers also need `sentencepiece` and `protobuf`. Alternatively, run the [lm-evaluation-harness task](lm_eval_gorevi/turkmorfbench/README.md) with `--log_samples` and copy the
    samples file to `submission/cikti.jsonl`. Chat protocol: prompt from `turkmorfbench.sohbet.istem_kur`, greedy
    decoding, thinking off, at most 512 new tokens (the same as every row in the table), one `{"kimlik": id, "cevap": unedited answer}` line per item.
 2. **Fill in `model.json`:** `ad` (display name), `gelistirici` (developer), `kaynak` (public URL), `surum` (weight
