@@ -162,7 +162,11 @@ def main(argv=None):
     b.set_defaults(fn=komut_bilgi)
 
     a = p.parse_args(argv)
-    return a.fn(a) or 0
+    try:
+        return a.fn(a) or 0
+    except olcum.EksikPaket as e:
+        print(e, file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":

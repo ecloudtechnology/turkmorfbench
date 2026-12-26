@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "turkmorfbench"
-version = "3.9.1"
+version = "3.9.2"
 description = "TurkMorfBench — Turkish morphology benchmark for language models / Türkçe morfoloji kıyası"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -22,6 +22,10 @@ classifiers = [
   "Topic :: Scientific/Engineering :: Artificial Intelligence",
   "Topic :: Text Processing :: Linguistic",
 ]
+
+[project.optional-dependencies]
+yerel = ["torch", "transformers", "accelerate", "sentencepiece", "protobuf"]
+local = ["turkmorfbench[yerel]"]
 
 [project.urls]
 Homepage = "https://github.com/ecloudtechnology/turkmorfbench"

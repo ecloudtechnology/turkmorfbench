@@ -46,6 +46,7 @@ PUANLAMA KURALI — 3.3.0'da DEĞİŞTİ
   Kalan yanlılık gizlenmiyor: %39-43, hedef %29,9. Uzunluk etkisi azaldı
   ama sıfırlanmadı.
 """
+import importlib.util
 import json
 import math
 import urllib.error
@@ -56,12 +57,27 @@ ISTEM = "Kelime: %s\nÇekimli biçim: %s"
 
 # --------------------------------------------------------------- yerel ----
 
+class EksikPaket(ImportError):
+    """Yerel ölçüm için gereken paketler kurulu değil."""
+
+
+def _yerel_paketleri_denetle():
+    eksik = [p for p in ("torch", "transformers", "accelerate")
+             if importlib.util.find_spec(p) is None]
+    if eksik:
+        raise EksikPaket(
+            "Yerel model için eksik paket: %s\n"
+            "Missing packages for local models: %s\n"
+            '  pip install "turkmorfbench[yerel]"' % ((", ".join(eksik),) * 2))
+
+
 class Yerel:
     """transformers ile yerel ağırlıklar."""
 
     onerilen_isci = 1      # tek GPU: paralellik hız kazandırmaz
 
     def __init__(self, model_yolu, dtype="bfloat16"):
+        _yerel_paketleri_denetle()
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
         self.torch = torch

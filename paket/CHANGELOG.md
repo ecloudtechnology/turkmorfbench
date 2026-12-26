@@ -1,5 +1,19 @@
 # Değişiklik kaydı · Changelog
 
+## 3.9.2 — 2026-12-26 · kolay kurulum ve Gemma-4-26B / simpler installation and Gemma-4-26B
+
+Veri, puanlama ve önceki modellerin sonuçları değişmedi.
+
+- Sohbet tablosuna Gemma-4-26B-A4B-it eklendi: 78,4 [76,2–80,6] (düşünme kapalı, diğer modellerle aynı ayarlar).
+- `pip install "turkmorfbench[yerel]"` yerel ölçüm için gereken paketleri de kurar.
+- Eksik pakette `olc` ve `gonder`, hangi paketlerin eksik olduğunu ve kurulum komutunu yazar.
+
+Data, scoring and results for earlier models are unchanged.
+
+- Gemma-4-26B-A4B-it added to the chat table: 78.4 [76.2–80.6] (thinking off, same settings as the other models).
+- `pip install "turkmorfbench[local]"` also installs the packages needed for local measurement.
+- When packages are missing, `olc` and `gonder` list them and print the install command.
+
 ## 3.9.1 — 2026-12-26 · tam küme indirmesi ve gerçek/uydurma farkı / full-set download and real–nonce gap
 
 Çekirdek küme, puanlama, log-olasılık tablosu ve güven aralıkları değişmedi.
