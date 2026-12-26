@@ -76,7 +76,7 @@ def yaz(yol):
         "3. Bu üç durumda ya da itirazınız varsa “Not” sütununa kısa gerekçe yazın.",
         "4. “Uydurma” gövdeler gerçek kelime değildir; gerçek bir Türkçe kelime gibi ses kurallarına göre çekimleyin.",
         "5. Sözlük ve yazım kılavuzu kullanabilirsiniz. Yayımlanan veri setine ve model sonuçlarına bakmayın,",
-        "    diğer denetçiyle maddeleri konuşmayın.",
+        "    diğer denetçilerle maddeleri konuşmayın.",
         "",
         "Toplam %d madde. Ara verip sonra sürdürebilirsiniz." % len(ornek),
         "",

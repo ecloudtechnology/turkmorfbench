@@ -1,5 +1,28 @@
 # Değişiklik kaydı · Changelog
 
+## 3.9.1 — 2026-12-26 · tam küme indirmesi ve gerçek/uydurma farkı / full-set download and real–nonce gap
+
+Çekirdek küme, puanlama, log-olasılık tablosu ve güven aralıkları değişmedi.
+
+- `veri.yukle("tam")` ve `--katman tam`: tam küme artık 466.517 maddelik 3.6.0 verisinden, sabitlenmiş
+  sürümden ve SHA-256 denetimiyle indirilir. 3.6.0–3.9.0 paketleri 465.241 maddelik önceki sürümü
+  indiriyordu; bu paketlerle alınmış tam küme sonuçları yeniden ölçülmelidir.
+- README: gerçek ve uydurma gövde farkı kova içinde yeniden hesaplandı: 17 modelde 14–23 puan
+  (önceki metin 22–32). Gerçek kelimesi olmayan hücrelerde, son ses sınıfı eşitlendiğinde 13–27 puan
+  (önceki metin 22–23).
+- Sohbet tablosuna Gemma-4-31B-it eklendi: 79,2 [76,8–81,5] (düşünme kapalı, diğer modellerle aynı ayarlar).
+- `sonuclar/harf/`: 17 modelin madde düzeyi doğru/yanlış kaydı ve farkı hesaplayan betik.
+
+The core tier, scoring, log-likelihood table and confidence intervals are unchanged.
+
+- `veri.yukle("tam")` and `--katman tam`: the full set is now downloaded from the 466,517-item 3.6.0 data,
+  from a pinned revision with a SHA-256 check. Packages 3.6.0–3.9.0 downloaded the previous 465,241-item
+  version; full-set results obtained with them should be measured again.
+- README: the real–nonce gap was recomputed within buckets: 14–23 points across 17 models (previously
+  stated as 22–32). In cells with no real word, 13–27 points once final-sound class is matched (previously 22–23).
+- Gemma-4-31B-it added to the chat table: 79.2 [76.8–81.5] (thinking off, same settings as the other models).
+- `sonuclar/harf/`: item-level correctness for the 17 models and the script that computes the gap.
+
 ## 3.9.0 — 2026-12-26 · açık gönderim ve harness görevi / open submissions and harness task
 
 Veri, puanlama ve yayımlanan sayılar değişmedi.
