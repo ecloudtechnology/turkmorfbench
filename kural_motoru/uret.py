@@ -233,7 +233,10 @@ def zincir_maddeleri(birincil, rng, hucre_ix, tum_govde, n_gercek=600, n_wug=600
     #   olmalı — diğer kovalardaki gibi. Son ekin uyumu bozulur, kaynaştırma
     #   yanlış seçilir, sıra bozulur. Hepsi aynı derinlikte, hepsi geçersiz.
     for g, gercek in adaylar:
-        basamak = zincir.basamaklar(g)
+        # Uyum kırıcı gövdede İLK ek ince gelir (hilkat-ler), sonrakiler kendi
+        # önceki ünlülerine uyar.
+        kirici = gercek and "InverseHarmony" in birincil[g].bayrak
+        basamak = zincir.basamaklar(g, kirici)
         for d, ad, altin in basamak:
             cel = {}
             onceki_bicim = basamak[d - 2][2] if d >= 2 else g
@@ -255,7 +258,7 @@ def zincir_maddeleri(birincil, rng, hucre_ix, tum_govde, n_gercek=600, n_wug=600
                 b = basamak[d - 2][2]
                 s1, s2 = zincir.MERDIVEN[d - 2][0], zincir.MERDIVEN[d - 1][0]
                 onceki = basamak[d - 3][2] if d >= 3 else g
-                ters = onceki + ses.coz(s2, onceki)
+                ters = onceki + ses.coz(s2, onceki, kirici and d == 2)
                 ters = ters + ses.coz(s1, ters)
                 if ters != altin and ters not in cel.values():
                     cel["sira_bozuk"] = ters
@@ -275,17 +278,18 @@ def turetme_maddeleri(birincil, fiiller, rng, n=900):
     adlar = [m for g, m in birincil.items() if g.isalpha() and len(g) > 2]
     rng.shuffle(adlar)
     for m in adlar[:n]:
+        kirici = "InverseHarmony" in m.bayrak
         for tur in turetme.YAPIM:
-            altin = turetme.yapim(m.govde, tur)
+            altin = turetme.yapim(m.govde, tur, kirici)
             cel = {}
             # uyum bozuk
-            y = m.govde + ses.coz(turetme.YAPIM[tur], m.govde, ters=True)
+            y = m.govde + ses.coz(turetme.YAPIM[tur], m.govde, ters=not kirici)
             if y != altin:
                 cel["uyum"] = y
             # yumuşama olmaması gerekirken yumuşatma
             if m.govde[-1] in ses.YUMUSAMA:
-                gy = ses.yumusat(m.govde)
-                y2 = gy + ses.coz(turetme.YAPIM[tur], gy)
+                gy = ses.zorla_yumusat(m.govde)
+                y2 = gy + ses.coz(turetme.YAPIM[tur], gy, kirici)
                 if y2 != altin:
                     cel["yumusama_fazla"] = y2
             if len(cel) < 2:
@@ -402,7 +406,7 @@ def istisna_maddeleri(maddeler, kisaltmalar, yer_adlari, rng, n_yer=1200, n_sayi
                 y = gosterim + ses.coz(ad_cekim.HAL[hal], gosterim)      # kesmesiz
                 if y != altin:
                     cel["kesme_yok"] = y
-                gy = ses.yumusat(gosterim)
+                gy = ses.zorla_yumusat(gosterim)
                 if gy != gosterim:
                     y2 = gy + "'" + ses.coz(ad_cekim.HAL[hal], gy)
                     if y2 != altin:
@@ -463,6 +467,74 @@ def tdk_bayrak_uygula(maddeler):
     return n
 
 
+def duzeltme_tablosu():
+    """`sozluk_duzeltme.json`: sözlük bayraklarının TDK ve gerçek kullanımla
+    düzeltilmiş hâli ve kıyasa girmeyen gövdeler. Her kaydın yanında kanıtı durur."""
+    y = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sozluk_duzeltme.json")
+    with open(y, encoding="utf8") as f:
+        return json.load(f)
+
+
+def duzeltme_uygula(maddeler, D):
+    """Düzeltilmiş bayrakları yazar. Birleşik isim işareti ayrı tutulur:
+    ses bayrakları `bayrak`tan, zamir n'si `birlesik`ten gelir."""
+    for m in maddeler:
+        if m.tur not in ("Noun", "Adj"):
+            continue
+        k = D["bayrak"].get(m.govde)
+        if k is not None:
+            m.bayrak = set(k["bayrak"]) | (m.bayrak - _SES)
+        if m.govde in D["birlesik"]:
+            m.bayrak = m.bayrak | {"CompoundP3sg"}
+        if m.govde in D["birlesik_degil"]:
+            m.bayrak = m.bayrak - {"CompoundP3sg"}
+
+
+_SES = {"Voicing", "NoVoicing", "LastVowelDrop", "Doubling", "InverseHarmony"}
+_AD_KOVA = {"ad_cekimi", "ad_yuva", "ek_zinciri", "yapim_eki", "istisna_birlesik_isim"}
+
+
+def kapsam_disi(m, D, birlesik):
+    """Altın biçimi TEK ve KESİN olmayan maddeyi ayırır; nedeni döndürür.
+
+      gövde       TDK'nin de kullanımın da çözmediği gövde, zamir, kısaltma
+      birleşik    buzdolabı zaten iyelikli: çoğulu (buzdolapları) ve 1. tekil
+                  iyeliği (buzdolabım) başa inmeyi gerektirir, ek yığarak çıkmaz
+      çoğul       kedigiller, akrepler: üstüne ikinci bir çokluk yığılmaz
+      yumuşama    TDK'nin ek göstermediği, kullanımın da ayırmadığı p/ç/t/k gövdeleri
+      zamir       -na ve -ya biçimleri birlikte yaşayan gövdeler (yüzbaşı)
+      yer adı     iyelikli yer adında (Kadıköyü) zamir n'sinin kullanımı oynak
+    """
+    g, kova = m["govde"], m["kova"]
+    if not m["gercek"]:
+        return None
+    if kova == "istisna_ozel_ad":
+        return "yer_adi" if g in D["yer_adi_disarida"] else None
+    if kova == "istisna_kisaltma":
+        return "kisaltma" if g in D["kisaltma_disarida"] else None
+    if kova in ("fiil_cekimi", "cati"):
+        return "fiil" if g in D["fiil_disarida"] else None
+    if kova not in _AD_KOVA:
+        return None
+    if g in D["disarida"]:
+        return "govde"
+    if g in birlesik and (kova in ("ek_zinciri", "yapim_eki") or
+                          (kova == "ad_yuva" and not m["gorev"].startswith("tek-3t"))):
+        return "birlesik"
+    if g in D["cogul_iyelikli"] and kova in ("ad_yuva", "ek_zinciri", "yapim_eki"):
+        return "cogul"
+    if g in D["cogul"] and (kova in ("ek_zinciri", "yapim_eki") or m["gorev"].startswith("cog")):
+        return "cogul"
+    # yumuşama yalnız ünlüyle başlayan ekte görünür: antiasitsiz kesin, antiasiti/-di değil
+    if g in D["yumusama_belirsiz"] and (m["gorev"] in ("belirtme", "yonelme", "tamlayan")
+                                        or m["gorev"].startswith("tek-")):
+        return "yumusama"
+    # zamir n'si çoğul ekinden sonra sorun değildir: yüzbaşılarına kesin
+    if g in D["zamir_belirsiz"] and not m["gorev"].startswith("cog"):
+        return "zamir"
+    return None
+
+
 # ------------------------------------------------------------------- kurma ---
 
 def kur():
@@ -493,6 +565,10 @@ def kur():
     tdk_dis = set(json.load(open(_d, encoding="utf8"))) if os.path.exists(_d) else set()
     birincil = {g: m for g, m in adlar.items() if g not in belirsiz and g not in tdk_dis}
 
+    D = duzeltme_tablosu()
+    duzeltme_uygula(ham, D)
+    birlesik = {m.govde for m in ham if "CompoundP3sg" in m.bayrak}
+
     kisaltma_m = sozluk.yukle(("kisaltma",))
     kisaltmalar = [(m.govde, m.okunus) for m in kisaltma_m if m.okunus]
     yer = [m.govde for m in sozluk.yukle(("yer",))]
@@ -514,6 +590,10 @@ def kur():
     # kimlik çakışması olmasın (aynı madde iki yoldan üretilmiş olabilir)
     gorulen, benzersiz = set(), []
     for m in tum:
+        neden = kapsam_disi(m, D, birlesik)
+        if neden:
+            elenen["kapsam_disi_" + neden] += 1
+            continue
         if m["kimlik"] in gorulen:
             elenen["yinelenen"] += 1
             continue
@@ -576,10 +656,25 @@ def cekirdek_sec(maddeler, hedef=2000, taban=90, tohum=TOHUM):
     return cik
 
 
+def cekirdek_dondurulmus(maddeler):
+    """Yayımlanan çekirdek: `cekirdek_kimlik.json` listesindeki maddeler, o sırayla.
+
+    Çekirdek `cekirdek_sec` ile bir kez seçildi ve donduruldu. Kimlik altından
+    türediği için bir altın düzelince madde yeni kimlik alır; seçim her sürümde
+    baştan yapılsa sağlam maddeler de yer değiştirir ve eski model cevapları
+    boşa düşerdi. Liste yalnız KISALIR: kusurlu madde çıkar, kalan maddelerin
+    metni, şık sırası ve dizilişi bayt bayt aynı kalır."""
+    y = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cekirdek_kimlik.json")
+    with open(y, encoding="utf8") as f:
+        sira = json.load(f)
+    ix = {m["kimlik"]: m for m in maddeler}
+    return [ix[k] for k in sira]
+
+
 if __name__ == "__main__":
     print("TurkMorfBench v3 üretiliyor…", flush=True)
     maddeler, elenen, n_belirsiz = kur()
-    cekirdek = cekirdek_sec(maddeler)
+    cekirdek = cekirdek_dondurulmus(maddeler)
 
     kova = collections.Counter(m["kova"] for m in maddeler)
     print("\nTAM KÜME: %d madde" % len(maddeler))

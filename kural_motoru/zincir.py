@@ -68,12 +68,15 @@ def kur(govde_hazir, derinlik):
     return b
 
 
-def basamaklar(govde_hazir):
-    """1..8 derinliğinin hepsini döndürür: [(derinlik, ad, biçim), ...]"""
+def basamaklar(govde_hazir, ters=False):
+    """1..8 derinliğinin hepsini döndürür: [(derinlik, ad, biçim), ...]
+
+    `ters` uyum kırıcı gövde içindir ve yalnız ilk eke uygulanır:
+    hilkat-ler-imiz, hilkat-lar-ımız değil."""
     cik = []
     b = govde_hazir
     for i, (sablon, ad) in enumerate(MERDIVEN, 1):
-        b += ses.coz(sablon, b)
+        b += ses.coz(sablon, b, ters and i == 1)
         cik.append((i, ad, b))
     return cik
 

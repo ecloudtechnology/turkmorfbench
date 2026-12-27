@@ -1,16 +1,16 @@
 {
  "ozet": {
-  "UYUYOR": 23491,
-  "normal UYUYOR": 24116,
+  "UYUYOR": 23534,
+  "normal UYUYOR": 24161,
   "eş yazılışlı (kıyasa da girmiyor)": 522,
   "bankalar ayrıştı": 701,
   "sözlükte yok": 14823,
-  "UYUŞMUYOR": 2190,
-  "  yalnız yazım farkı (kesme/düzeltme imi)": 625,
-  "  UD Türkçe harfsiz yazılmış": 212,
+  "UYUŞMUYOR": 2147,
+  "  yalnız yazım farkı (kesme/düzeltme imi)": 627,
+  "  UD Türkçe harfsiz yazılmış": 167,
   "normal UYUŞMUYOR": 1353
  },
- "uyum": 91.47229469257428,
+ "uyum": 91.6397336552315,
  "uyusmayan": [
   [
    "demir",
@@ -22,19 +22,6 @@
    "demir",
    "demirlere",
    []
-  ],
-  [
-   "zulüm",
-   [
-    "tek",
-    "yok",
-    "tamlayan"
-   ],
-   "zulmün",
-   "zulmun",
-   [
-    "LastVowelDrop"
-   ]
   ],
   [
    "itfaiye",
@@ -2943,6 +2930,19 @@
    "el",
    "eli",
    []
+  ],
+  [
+   "lütuf",
+   [
+    "tek",
+    "3t",
+    "yalin"
+   ],
+   "lütfü",
+   "lütfu",
+   [
+    "LastVowelDrop"
+   ]
   ],
   [
    "idil",

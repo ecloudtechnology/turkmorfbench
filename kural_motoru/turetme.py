@@ -118,10 +118,12 @@ def cati(govde, tur, uydurma=False, gozden_gecirmeye_izin=True):
     return gv + ses.coz(sablon, gv)
 
 
-def yapim(govde, tur):
+def yapim(govde, tur, ters=False):
     """Ada yapım eki ekler.
 
     Bu eklerin hepsi ünsüzle başlar; bu yüzden gövdeye DOKUNMAZLAR.
     kitap -> kitaplık (kitablık DEĞİL), burun -> burunlu (burnlu DEĞİL).
-    Ad çekimindeki yumuşama/düşme/ikizleşme mantığı buraya taşınırsa hepsi bozulur."""
-    return govde + ses.coz(YAPIM[tur], govde)
+    Ad çekimindeki yumuşama/düşme/ikizleşme mantığı buraya taşınırsa hepsi bozulur.
+
+    `ters`: uyum kırıcı gövde (hilkat -> hilkatsiz)."""
+    return govde + ses.coz(YAPIM[tur], govde, ters)

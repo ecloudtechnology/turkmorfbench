@@ -40,6 +40,13 @@ def main():
                 kalan += 1
                 print("    %-8s derinlik %d (%s)  beklenen %-32s üretilen %s"
                       % (gv, d, ad, b, cik))
+    kirici = ["hilkatler", "hilkatlerimiz", "hilkatlerimizde", "hilkatlerimizdeki"]
+    for (d, ad, cik), b in zip(zincir.basamaklar("hilkat", True), kirici):
+        if cik == b:
+            gecen += 1
+        else:
+            kalan += 1
+            print("    hilkat   derinlik %d (%s)  beklenen %s üretilen %s" % (d, ad, b, cik))
     print("ALTIN SINAMA — ek zinciri")
     print("  geçen %d / %d" % (gecen, gecen + kalan))
     return 1 if kalan else 0

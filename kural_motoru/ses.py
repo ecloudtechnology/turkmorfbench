@@ -97,8 +97,9 @@ def otumsuz_biter(gv):
 def yumusat(gv):
     """Ünlüyle başlayan ek önünde son ünsüzü yumuşatır.
 
-    n'den sonra k -> g (renk->rengi, ahenk->ahengi), diğer yerlerde k -> ğ.
-    Bu ayrım önemli: tek kural yazılırsa 'rengi' yerine 'renği' üretilir.
+    k ve g yalnız ÜNLÜDEN SONRA ğ olur: ayak->ayağı, katalog->kataloğu.
+    n'den sonra k -> g (renk->rengi, ahenk->ahengi). Diğer ünsüzlerden sonra
+    k ve g değişmez: miting->mitingi, aysberg->aysbergi, zevk->zevki.
 
     ÖTÜMSÜZ ÜNSÜZDEN SONRA YUMUŞAMA OLMAZ. üst->üstü, dost->dostu, çift->çifti,
     taht->tahtı. Bu denetim yokken uydurma gövdelerde 'caşost' -> 'caşosdu'
@@ -108,9 +109,28 @@ def yumusat(gv):
     if len(gv) >= 2 and gv[-2] in OTUMSUZ:
         return gv
     son = gv[-1]
-    if son == "k" and len(gv) >= 2 and gv[-2] == "n":
-        return gv[:-1] + "g"
+    if unsuzden_sonra_kg(gv):
+        return gv[:-1] + "g" if nk_ile_biter(gv) else gv
     return gv[:-1] + YUMUSAMA[son]
+
+
+def unsuzden_sonra_kg(gv):
+    """Ünsüzden sonra gelen k/g: bu konumda ğ hiçbir zaman çıkmaz."""
+    return len(gv) >= 2 and gv[-1] in "kg" and gv[-2] not in UNLULER
+
+
+def zorla_yumusat(gv):
+    """YALNIZ ÇELDİRİCİ İÇİN: son ünsüzü ortamına bakmadan yumuşatır.
+
+    'mitinği' yanlış bir biçimdir ve tam da bu yüzden iyi bir çeldiricidir.
+    Altın üreten yollar `yumusat` kullanır, bunu değil."""
+    if not gv or gv[-1] not in YUMUSAMA:
+        return gv
+    if len(gv) >= 2 and gv[-2] in OTUMSUZ:
+        return gv
+    if nk_ile_biter(gv):
+        return gv[:-1] + "g"
+    return gv[:-1] + YUMUSAMA[gv[-1]]
 
 
 def nk_ile_biter(gv):

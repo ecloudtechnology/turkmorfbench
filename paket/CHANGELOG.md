@@ -1,5 +1,43 @@
 # Değişiklik kaydı · Changelog
 
+## 3.10.0 — 2026-12-27 · altın cevap düzeltmeleri / gold-answer corrections
+
+Veri 3.7.0: tam küme 466.517 → 445.774, çekirdek 1.836 → 1.778 madde. Puanlama kuralı ve güven aralığı yöntemi değişmedi.
+
+- **Düzeltilen altınlar.** Kararlar TDK'nin çekim gösterimine, TDK'nin göstermediği yerde 126 milyon sözcüklük
+  metindeki kullanıma dayanır; iki kaynağın çeliştiği ya da ikisinin de sustuğu gövdenin tartışmalı biçimleri kümeden çıkarıldı.
+  - ünsüzden sonra gelen k ve g: `mitinği` → `mitingi`, `bumeranğı` → `bumerangı`
+  - yumuşamayan alıntılar: `mahkumiyede` → `mahkumiyete`, `implandı` → `implantı`
+  - iyelikli birleşik isimler: `yeryüzünde`, `aslanağzına`, `dereotundan`
+  - `su` ve `ne` iyelikte: `suma` → `suyuma`, `neme` → `neyime`
+  - uyum kırıcı gövdelerde yapım ekinin ve ek zincirinin ilk eki: `hilkatsız` → `hilkatsiz`, `amirallar` → `amiraller`
+  - çokluk anlamı taşıyan ya da çoğul iyelikli sözlük maddelerinin çekimi
+- **Kapsam dışı.** Ad olarak çekimlenmeyen sözlük maddeleri, iyelikli yer adları ve okunuşu belirsiz kısaltmalar çıkarıldı.
+- **Çekirdek alt kümedir.** Kalan 1.778 maddenin kimliği, şıkları ve şık sırası 3.6 çekirdeğiyle aynıdır. Eski ham
+  çıktılar `turkmorfbench dogrula` ile yeniden puanlanır; çıkan 58 madde atlanır, model yeniden koşulmaz.
+- **Tablolar yeniden hesaplandı.** Log-olasılık tablosunda sıralama aynı, puanlar 0,1–1,0 puan yükseldi (Erk-14B v2
+  80,0 → 80,7). Sohbet tablosunda Mizan-27B (67,9) ile Erk-14B v2 (67,8) yer değiştirdi. İnsan tavanı %79,1 → %80,2.
+- Motorun altın iddiaları 270'ten 297'ye çıktı; yayımlanan veri için ayrı biçim denetimi eklendi (`sinama/sinama_veri.py`).
+- Bağımsız UD ağaç bankalarıyla uyum %91,5 → %91,6, yazım birleştirildikten sonra %93,9 → %94,1.
+
+Data 3.7.0: full set 466,517 → 445,774 items, core 1,836 → 1,778. The scoring rule and interval method are unchanged.
+
+- **Corrected golds.** Decisions follow the inflection shown by the TDK dictionary and, where TDK shows none, usage in a
+  126-million-word text sample; disputed forms were removed where the two sources conflict or neither covers the stem.
+  - k and g after a consonant: `mitinği` → `mitingi`, `bumeranğı` → `bumerangı`
+  - loanwords without softening: `mahkumiyede` → `mahkumiyete`, `implandı` → `implantı`
+  - possessive compounds: `yeryüzünde`, `aslanağzına`, `dereotundan`
+  - `su` and `ne` with possessives: `suma` → `suyuma`, `neme` → `neyime`
+  - the first derivational or chained suffix on harmony-breaking stems: `hilkatsız` → `hilkatsiz`, `amirallar` → `amiraller`
+  - inflection of dictionary entries that are already plural or plural-possessive
+- **Out of scope.** Entries not inflected as nouns, possessive place names and abbreviations with an unclear reading were removed.
+- **The core is a subset.** The remaining 1,778 items keep the ids, candidates and candidate order of the 3.6 core. Earlier
+  raw outputs are rescored with `turkmorfbench dogrula`; the 58 removed items are skipped and no model run is needed.
+- **Tables recomputed.** The log-likelihood ranking is unchanged and scores rose by 0.1–1.0 points (Erk-14B v2
+  80.0 → 80.7). In the chat table Mizan-27B (67.9) and Erk-14B v2 (67.8) swapped places. Human ceiling 79.1% → 80.2%.
+- The engine's gold assertions grew from 270 to 297, and a separate form check of the published data was added (`sinama/sinama_veri.py`).
+- Agreement with the independent UD treebanks: 91.5% → 91.6%, and 93.9% → 94.1% after spelling normalisation.
+
 ## 3.9.2 — 2026-12-26 · kolay kurulum ve Gemma-4-26B / simpler installation and Gemma-4-26B
 
 Veri, puanlama ve önceki modellerin sonuçları değişmedi.

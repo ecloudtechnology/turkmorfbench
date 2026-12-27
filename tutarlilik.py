@@ -93,7 +93,7 @@ SURUM_KISA = ".".join((json.load(open(KUNYE))["surum"] if KUNYE else "0.0").spli
 hata = []
 
 # 1) manset sayi her kaynakta gecmeli ve ESKI sayilar hic gecmemeli
-ESKI = [r"449[.,]?\d{3}", r"449k", r"~?449\.000"]
+ESKI = [r"449[.,]?\d{3}", r"449k", r"~?449\.000", r"466[.,_]517"]
 for yol in KAYNAKLAR:
     try:
         s = open(yol).read()
@@ -150,7 +150,7 @@ for _ad in ("tam", "cekirdek"):
 import glob as _glob
 for _py in _glob.glob(os.path.join(os.path.dirname(bul("paket/pyproject.toml") or "paket/pyproject.toml"), "turkmorfbench", "*.py")):
     _s = open(_py, encoding="utf8").read()
-    for _eski in (r"465[.,]241", r"449[.,]?\d{3}", r"1[.,]856"):
+    for _eski in (r"465[.,]241", r"449[.,]?\d{3}", r"1[.,]856", r"466[.,_]517"):
         if re.search(_eski, _s):
             hata.append("%s: paket kodunda eski sayı %s" % (os.path.basename(_py), _eski))
     if _py.endswith("veri.py"):

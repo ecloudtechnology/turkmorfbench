@@ -46,6 +46,7 @@ D = sys.argv[1] if len(sys.argv) > 1 else "sohbet_cikti"; sonuc = {}; dog = {}
 for f in sorted(glob.glob(f"{D}/*.jsonl") + glob.glob(f"{D}/*.jsonl.gz")):
     ad = os.path.basename(f).split(".jsonl")[0]
     R = [json.loads(l) for l in (gzip.open(f, "rt", encoding="utf-8") if f.endswith(".gz") else open(f))]
+    R = [r for r in R if r["kimlik"] in IDX]   # dosyalar 3.6 çekirdeğinin 1.836 cevabını taşır; bugünkü çekirdek puanlanır
     if len(R) != len(M): print("eksik", ad, len(R)); continue
     R.sort(key=lambda r: IDX[r["kimlik"]])
     for surum, oku in (("v1", oku_v1), ("v2", oku_v2)):

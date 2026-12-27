@@ -11,6 +11,7 @@ doğrulandığını da söylemeli.
 import sys
 import sozluk
 import ad_cekim
+import uret
 
 # (gövde, çokluk, iyelik, hâl, beklenen, sınanan kural)
 ALTIN = [
@@ -105,11 +106,38 @@ ALTIN = [
     ("sevinç", "tek", "yok", "belirtme", "sevinci",  "çok heceli küme, ç->c"),
     ("üst",    "tek", "yok", "bulunma",  "üstte",    "küme + benzeşme"),
     ("kurt",   "cog", "yok", "yalin",    "kurtlar",  "küme + çokluk, yumuşama yok"),
+
+    # --- ÜNSÜZDEN SONRA k/g: ğ yalnız ünlüden sonra gelir
+    ("miting",  "tek", "yok", "belirtme", "mitingi",   "-ng değişmez"),
+    ("holding", "tek", "1t",  "bulunma",  "holdingimde", "-ng + iyelik"),
+    ("bumerang","tek", "yok", "yonelme",  "bumeranga", "-ng değişmez"),
+    ("halk",    "tek", "yok", "belirtme", "halkı",     "-lk değişmez"),
+    ("park",    "tek", "yok", "yonelme",  "parka",     "-rk değişmez"),
+    ("fark",    "tek", "3t",  "yonelme",  "farkına",   "-rk + zamir n'si"),
+    ("denk",    "tek", "yok", "belirtme", "dengi",     "-nk -> -ng"),
+    # --- TDK'nin yumuşama göstermediği alıntılar
+    ("mahkumiyet", "tek", "yok", "yonelme", "mahkumiyete", "NoVoicing (TDK)"),
+    ("implant",    "tek", "yok", "belirtme","implantı",    "NoVoicing (TDK)"),
+    ("genotip",    "tek", "3t",  "bulunma", "genotipinde", "NoVoicing (TDK)"),
+    ("polip",      "tek", "yok", "belirtme","polibi",      "TDK -bi: yumuşar"),
+    ("ekvatoral",  "tek", "yok", "belirtme","ekvatorali",  "InverseHarmony (TDK -li)"),
+    # --- su ve ne iyelikte de y ile bağlanır
+    ("su",    "tek", "1t",  "yalin",    "suyum",     "su-yum"),
+    ("su",    "tek", "1t",  "yonelme",  "suyuma",    "su-yum-a"),
+    ("su",    "tek", "3t",  "yonelme",  "suyuna",    "su-yu-n-a"),
+    ("su",    "cog", "1c",  "bulunma",  "sularımızda","çokluktan sonra düzenli"),
+    # --- iyelikli birleşik isimler
+    ("yeryüzü",  "tek", "yok", "bulunma", "yeryüzünde",  "zamir n'si"),
+    ("aslanağzı","tek", "yok", "yonelme", "aslanağzına", "zamir n'si"),
+    ("dereotu",  "tek", "yok", "ayrilma", "dereotundan", "zamir n'si"),
+    ("hanımeli", "tek", "yok", "belirtme","hanımeliyi",  "TDK -yi: birleşik iyelikli değil"),
 ]
 
 
 def main():
     ham = sozluk.yukle(("master", "non_tdk"))
+    uret.tdk_bayrak_uygula(ham)
+    uret.duzeltme_uygula(ham, uret.duzeltme_tablosu())
     # Eş yazılışlılarda BİRİNCİL anlam (Index en küçük). Ad çekimi sınandığı
     # için fiiller dışarıda; "hak [P:Adj]" gibi başka türden maddeler de
     # birincil seçimini bozmasın diye tür süzgeci var.

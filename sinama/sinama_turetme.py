@@ -76,6 +76,12 @@ def kos(ad, altin, fn):
 h = kos("ÇATI ", CATI_ALTIN, lambda g, t: T.cati(g, t))
 h += kos("YAPIM", YAPIM_ALTIN, lambda g, t: T.yapim(g, t))
 
+h += kos("YAPIM (uyum kırıcı)", [
+    ("hilkat", "siz", "hilkatsiz", "ilk ek ince"),
+    ("kalp",   "li",  "kalpli",    "ilk ek ince"),
+    ("gol",    "ci",  "golcü",     "ilk ek ince yuvarlak"),
+], lambda g, t: T.yapim(g, t, True))
+
 # uydurma gövdede ettirgen her zaman üretilebilmeli
 for w in ("çölgap", "zelbik", "krint", "fönük"):
     e = T.cati(w, "ettirgen", uydurma=True)

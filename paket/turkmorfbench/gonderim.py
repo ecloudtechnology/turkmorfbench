@@ -4,9 +4,12 @@
 Bir gönderim iki dosyalı bir klasördür:
 
     model.json          modelin kimliği, protokol ve koşum ayarları
-    cikti.jsonl[.gz]    çekirdeğin 1.836 maddesinin tamamı, madde başına bir satır
+    cikti.jsonl[.gz]    çekirdeğin 1.778 maddesinin tamamı, madde başına bir satır
         harf    {"kimlik": "...", "logp": [şık başına toplam log-olasılık, `secenek` sırasıyla]}
         sohbet  {"kimlik": "...", "cevap": "modelin değiştirilmemiş cevabı"}
+
+3.6 çekirdeğiyle (1.836 madde) alınmış çıktılar da kabul edilir: bugünkü çekirdekte olmayan
+58 madde puanlanmadan geçilir, kalan maddelerin şıkları ve sırası aynıdır.
 
 lm-evaluation-harness'ın `--log_samples` dosyası `harf` için doğrudan kabul edilir.
 
@@ -163,6 +166,8 @@ def dogrula(klasor, b=5000):
 
     maddeler = veri.yukle("cekirdek")
     idx = {m["kimlik"]: m for m in maddeler}
+    eski = veri.cikarilan()
+    atlanan = set()
     secilen = {}
     try:
         for no, s in _satirlar(yol):
@@ -170,6 +175,9 @@ def dogrula(klasor, b=5000):
                 kimlik, logp, cevap, secenek = _satir(json.loads(s))
             except (ValueError, TypeError, KeyError, IndexError, AttributeError, RecursionError) as e:
                 hata.append("satır %d okunamadı: %s" % (no, e))
+                continue
+            if isinstance(kimlik, str) and kimlik in eski:
+                atlanan.add(kimlik)
                 continue
             m = idx.get(kimlik) if isinstance(kimlik, str) else None
             if m is None:
@@ -213,6 +221,7 @@ def dogrula(klasor, b=5000):
         "ad": kunye["ad"], "gelistirici": kunye["gelistirici"], "protokol": protokol,
         "n": len(dogru), "dogruluk": ga.ortalama, "ga95": list(ga.ci), "n_kume": ga.n_kume,
         "gercek_govde": sum(ger) / len(ger), "uydurma_govde": sum(uyd) / len(uyd),
+        "atlanan_eski_madde": len(atlanan),
         "okunamadi": sum(v is None for v in secilen.values()),
         "kova": {k: round(sum(sum(x) for x in v.values()) / sum(len(x) for x in v.values()), 4)
                  for k, v in sorted(kova.items())},

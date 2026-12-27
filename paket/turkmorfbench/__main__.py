@@ -116,6 +116,8 @@ def komut_dogrula(a):
           "  gerçek gövde %%%.1f · uydurma gövde %%%.1f · okunamayan %d"
           % (r["ad"], r["protokol"], 100 * r["dogruluk"], 100 * r["ga95"][0], 100 * r["ga95"][1],
              r["n"], r["n_kume"], 100 * r["gercek_govde"], 100 * r["uydurma_govde"], r["okunamadi"]))
+    if r["atlanan_eski_madde"]:
+        print("  3.6 çekirdeğinden kalan %d madde atlandı" % r["atlanan_eski_madde"])
     if a.cikti:
         with open(a.cikti, "w", encoding="utf8") as f:
             json.dump(r, f, ensure_ascii=False, indent=2)

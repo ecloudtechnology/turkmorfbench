@@ -5,12 +5,18 @@ import os
 
 KOK = os.path.dirname(os.path.abspath(__file__))
 CEKIRDEK = os.path.join(KOK, "veri", "cekirdek.json")
-TAM_N = 466_517          # tek doğru kaynak: kova_sayilari.json (tutarlilik.py denetler)
-CEKIRDEK_N = 1_836
+TAM_N = 445_774          # tek doğru kaynak: kova_sayilari.json (tutarlilik.py denetler)
+CEKIRDEK_N = 1_778
 # Tam küme, sabitlenmiş veri kümesi sürümünden indirilir ve özetiyle doğrulanır.
 TAM_ADRES = ("https://huggingface.co/datasets/ecloudtech/TurkMorfBench/resolve/"
-             "a6f9b466e312b400e337c1367ed64811a4972bc1/turkmorfbench_v3_tam.jsonl")
-TAM_SHA256 = "19c4f05909a3706a29fd0e9b201e8c2b3211787592694c76635ce5a0de12300a"
+             "ad60c7086b876aa58b19effd9510d540a11145eb/turkmorfbench_v3_tam.jsonl")
+TAM_SHA256 = "23317b4b4b976d7af222b29f3282cf4caafa189c459ba1d6b98c9f2f6306f89e"
+
+
+def cikarilan():
+    """3.6 çekirdeğinde olup bugünkü çekirdekte olmayan kimlikler."""
+    with open(os.path.join(KOK, "veri", "cikarilan_kimlik.json"), encoding="utf8") as f:
+        return set(json.load(f)["kimlik"])
 
 
 def _tam_indir(hedef):
@@ -37,7 +43,7 @@ def _tam_indir(hedef):
 def yukle(katman="cekirdek", onbellek=None):
     """`cekirdek` (pakette gömülü, CEKIRDEK_N madde) ya da `tam` (TAM_N madde, indirilir).
 
-    Tam küme 158 MB; pakete konmaz, ilk kullanımda indirilip önbelleğe alınır.
+    Tam küme 157 MB; pakete konmaz, ilk kullanımda indirilip önbelleğe alınır.
     """
     if katman == "cekirdek":
         with open(CEKIRDEK, encoding="utf8") as f:
@@ -50,7 +56,7 @@ def yukle(katman="cekirdek", onbellek=None):
         os.path.expanduser("~"), ".cache", "turkmorfbench",
         "tam-%s.jsonl" % __version__)
     if not os.path.exists(onbellek):
-        print("tam küme indiriliyor (~158 MB, bir kez)…")
+        print("tam küme indiriliyor (~157 MB, bir kez)…")
         _tam_indir(onbellek)
     with open(onbellek, encoding="utf8") as f:
         maddeler = [json.loads(s) for s in f if s.strip()]

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Küme (cluster) bootstrap — 466.517 madde 466.517 bağımsız gözlem DEĞİLDİR.
+"""Küme (cluster) bootstrap — 445.774 madde 445.774 bağımsız gözlem DEĞİLDİR.
 
 NEDEN BU MODÜL VAR
   Kıyastaki maddeler birbirinden bağımsız üretilmez. Tek bir gövde (*kitap*)

@@ -2,7 +2,7 @@
 
 Turkish morphology benchmark: given a stem, the model chooses the correctly inflected or derived form among
 distractors that each break one named rule (vowel harmony, consonant alternation, buffer consonants, suffix order…).
-This task runs the 1,836-item core set in 14 buckets, with real and nonce stems.
+This task runs the 1,778-item core set in 14 buckets, with real and nonce stems.
 
 - Homepage: https://github.com/ecloudtechnology/turkmorfbench
 - Data: https://huggingface.co/datasets/ecloudtech/TurkMorfBench (CC BY 4.0)
@@ -37,10 +37,10 @@ float32, lm_eval 0.4.13:
 
 | model | tokenizer | reference | harness | items with a different choice |
 |---|---|---|---|---|
-| Qwen/Qwen3-0.6B | BPE, no BOS | 61.49% | 61.49% | 0 / 1,836 |
-| JackFram/llama-68m | SentencePiece, BOS | 40.31% | 40.31% | 0 / 1,836 |
+| Qwen/Qwen3-0.6B | BPE, no BOS | 61.30% | 61.30% | 0 / 1,778 |
+| JackFram/llama-68m | SentencePiece, BOS | 40.38% | 40.38% | 0 / 1,778 |
 
-Where the tokenizer emits the space before the candidate as its own token (101 and 219 items), the harness counts
+Where the tokenizer emits the space before the candidate as its own token (101 and 216 items), the harness counts
 that token as part of the candidate and the reference scorer does not. Scores then differ slightly; no choice changed
 in either model. Details:
 [esdegerlik.json](https://github.com/ecloudtechnology/turkmorfbench/blob/main/lm_eval_gorevi/esdegerlik.json); reproduce from the repository root with

@@ -127,6 +127,8 @@ def _yumusar_mi(madde, gv=None):
     gv = madde.govde if gv is None else gv
     if not gv or gv[-1] not in ses.YUMUSAMA:
         return False
+    if ses.unsuzden_sonra_kg(gv):
+        return ses.nk_ile_biter(gv) and "NoVoicing" not in madde.bayrak
     if "NoVoicing" in madde.bayrak:
         return False
     if "Voicing" in madde.bayrak:
@@ -171,6 +173,10 @@ def cekim(madde, cokluk="tek", iyelik="yok", hal="yalin"):
     # su/ne: ilk ekin kaynaştırma ünsüzü y olur (su-y-u, ne-y-i)
     if madde.govde in Y_KAYNASTIRAN and ilk_sablon[:3] in ("(s)", "(n)"):
         ilk_sablon = "(y)" + ilk_sablon[3:]
+        ekler[0] = (ilk_sablon, ekler[0][1])
+    # iyelikte yardımcı ünlü de y ile bağlanır ve düşmez: suyum, suyumuz (sum değil)
+    if madde.govde in Y_KAYNASTIRAN and ilk_sablon.startswith("(I)"):
+        ilk_sablon = "yI" + ilk_sablon[3:]
         ekler[0] = (ilk_sablon, ekler[0][1])
     bicim, ters = _govde_hazirla(madde, ilk_sablon)
 

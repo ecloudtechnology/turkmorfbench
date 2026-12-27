@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Gönderim doğrulayıcısı: yayımlanan 14 sohbet sonucunu yeniden üretmeli, bozuk gönderimi reddetmeli."""
+"""Gönderim doğrulayıcısı: yayımlanan sohbet sonuçlarını yeniden üretmeli, bozuk gönderimi reddetmeli."""
 import gzip, json, os, sys, tempfile, time
 KOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, os.path.join(KOK, "paket"))
@@ -26,6 +26,12 @@ for ad, o in OZET.items():
                  (r["gercek_govde"], o["gercek"]), (r["uydurma_govde"], o["nonce"])):
         assert abs(a - b) < 1e-9, (ad, a, b)
     assert r["okunamadi"] == o["okunamadi"], ad
+    assert r["atlanan_eski_madde"] == len(veri.cikarilan()), ad
+# 3.6 çekirdeğiyle alınmış dosya ile yalnız bugünkü maddeleri taşıyan dosya aynı sonucu verir
+_v = veri.cikarilan()
+_a = gonderim.dogrula(klasor([{"kimlik": x["kimlik"], "cevap": x["cevap"]} for x in R], "sohbet"), b=200)[0]
+_b = gonderim.dogrula(klasor([{"kimlik": x["kimlik"], "cevap": x["cevap"]} for x in R if x["kimlik"] not in _v], "sohbet"), b=200)[0]
+assert _a.pop("atlanan_eski_madde") == 58 and _b.pop("atlanan_eski_madde") == 0 and _a == _b
 print("sohbet: %d yayımlanmış sonuç birebir üretildi" % len(OZET))
 
 M = veri.yukle("cekirdek")

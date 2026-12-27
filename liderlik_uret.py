@@ -18,7 +18,7 @@ def tab(dil):
     return "\n".join(b)
 TR = """### Liderlik tablosu
 
-3.6 çekirdeği (1.836 madde), `harf` kuralı, hücre kümeli %95 güven aralığı, tek sabit betik, bf16, şık sırası
+3.7 çekirdeği (1.778 madde), `harf` kuralı, hücre kümeli %95 güven aralığı, tek sabit betik, bf16, şık sırası
 dondurulmuş. TurkishMMLU: aynı sabit betikle 652 temiz soru (beş şık, şans %20). Erk modelleri bu kıyasın teşhis
 çıktısıyla iyileştirildi; diğer modeller yayımlandıkları hâliyle ölçüldü.
 
@@ -30,7 +30,7 @@ TurkishMMLU'da şans düzeyindeki 0,8–2B modeller morfolojide 32B modellerle a
 """
 EN = """### Leaderboard
 
-3.6 core (1,836 items), `harf` rule, cell-clustered 95% CI, one pinned script, bf16, option order frozen.
+3.7 core (1,778 items), `harf` rule, cell-clustered 95% CI, one pinned script, bf16, option order frozen.
 TurkishMMLU: the same pinned script on 652 clean questions (five-way, chance 20%). Erk models were improved
 using this benchmark's diagnostic output; the other models were measured as published.
 

@@ -51,7 +51,7 @@ Dosyayı `gzip` ile sıkıştırabilirsiniz (`cikti.jsonl.gz`).
 
 ### Tablo kuralları
 
-- Çekirdeğin 1.836 maddesinin tamamı gerekir. Eksik ya da yinelenen madde kabul edilmez.
+- Çekirdeğin 1.778 maddesinin tamamı gerekir. 3.6 çekirdeğiyle (1.836 madde) alınmış çıktılar da kabul edilir; çekirdekte artık bulunmayan 58 madde atlanır. Eksik ya da yinelenen madde kabul edilmez.
 - Doğruluğu ve %95 güven aralığını ham çıktıdan biz hesaplarız; bütün satırlar aynı kodla puanlanır.
 - Eşit puanda `secenek` sırasında önce gelen şık seçilir.
 - Gönderimlerin ham çıktıları repoda herkese açık durur.
@@ -83,7 +83,7 @@ including ours.
 3. **Check and submit.** Run `turkmorfbench dogrula submission/`, then open a pull request adding the folder as
    `gonderimler/<model-name>/`. `cikti.jsonl.gz` is accepted.
 
-**Leaderboard rules.** All 1,836 core items are required; missing or duplicate items are rejected. Accuracy and 95% intervals are computed by us from the raw
+**Leaderboard rules.** All 1,778 core items are required; outputs obtained with the 3.6 core (1,836 items) are also accepted, and the 58 items no longer in the core are skipped; missing or duplicate items are rejected. Accuracy and 95% intervals are computed by us from the raw
 output, with the same code for every row; ties go to the candidate listed first in `secenek`. Raw outputs of submissions stay public. The two protocols are listed in separate tables.
 For open-weight models we rerun randomly chosen items; a submission that cannot be reproduced is not listed.
 eCloud Tech. maintains the benchmark; its own models (Erk, Erk Law) are listed under that developer name and follow the

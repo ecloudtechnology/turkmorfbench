@@ -60,6 +60,7 @@ def ornekle():
 
 def yaz(yol):
     from openpyxl import Workbook
+    from turkmorfbench import __version__
     from openpyxl.styles import Alignment, Font, PatternFill
     from openpyxl.worksheet.datavalidation import DataValidation
     w = Workbook()
@@ -78,7 +79,7 @@ def yaz(yol):
         "5. Sözlük ve yazım kılavuzu kullanabilirsiniz. Yayımlanan veri setine ve model sonuçlarına bakmayın,",
         "    diğer denetçilerle maddeleri konuşmayın.",
         "",
-        "Toplam %d madde. Ara verip sonra sürdürebilirsiniz." % len(ornek),
+        "Toplam %d madde. Ara verip sonra sürdürebilirsiniz. Dosya sürümü: TurkMorfBench %s." % (len(ornek), __version__),
         "",
         "Ad soyad:", "Uzmanlık alanı:", "Tarih:",
         "Raporda adınız geçsin mi (evet / hayır):",

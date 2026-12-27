@@ -52,7 +52,7 @@ def _yumusama_bozuk(madde, hal):
     else:
         if gv[-1] not in ses.YUMUSAMA:
             return None
-        bozuk_govde = ses.yumusat(gv)          # olmaması gereken yerde yumuşat
+        bozuk_govde = ses.zorla_yumusat(gv)          # olmaması gereken yerde yumuşat
     ters = "InverseHarmony" in madde.bayrak
     return bozuk_govde + ses.coz(sablon, bozuk_govde, ters)
 
@@ -124,7 +124,7 @@ def celdiriciler(madde, hal="belirtme"):
             cik["benzesme"] = b
         if u and y:
             # iki kuralı birden bozan biçim: yumuşamasız gövdeye ters uyumlu ek
-            gv2 = gv if ad_cekim._yumusar_mi(madde) else ses.yumusat(gv)
+            gv2 = gv if ad_cekim._yumusar_mi(madde) else ses.zorla_yumusat(gv)
             if gv2 != gv:
                 i = gv2 + ses.coz(sablon, gv2, ters=True)
                 if i != altin and i not in cik.values():
