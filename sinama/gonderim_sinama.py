@@ -138,3 +138,10 @@ t0 = time.time()
 sohbet.oku("cevap" + " " * 100000 + "x", 4)
 assert time.time() - t0 < 1 and sohbet.oku("Doğru cevap" + "\n " * 5000 + ": **B**", 4) == 1
 print("okuyucu: uzun boşluk dizisi süreyi büyütmüyor")
+
+# açıklamadan sonra son satırda tek başına duran harf cevaptır; önceki kurallar önceliklidir
+_i = "Son ünlü ince.\n\nA) evda: uyum bozuk.\nB) evde: doğru.\nC) evte: benzeşme yanlış.\n\n"
+for son, bek in (("**B**", 1), ("B", 1), ("(B)", 1), ("B.", 1), ("**C**", 2), ("**E**", None), ("b", None), ("Bitti", None)):
+    assert sohbet.oku(_i + son, 4) == bek, (son, sohbet.oku(_i + son, 4))
+assert sohbet.oku("Doğru cevap: A\n\nC", 4) == 0
+print("okuyucu: son satırdaki tek harf okunuyor")

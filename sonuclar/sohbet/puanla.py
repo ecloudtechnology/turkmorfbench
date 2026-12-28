@@ -38,6 +38,9 @@ def oku_v2(cevap, n):
     if satir:
         m = set(re.findall(r"(?<![%s])([%s])\)" % (TR, g), satir[-1]))
         if len(m) == 1: return g.index(m.pop())
+        # 5) açıklamadan sonra son satırda tek başına yazılan harf
+        tek = satir[-1].strip("*_()[].: ")
+        if len(tek) == 1 and tek in g: return g.index(tek)
     return None
 
 M = V.yukle("cekirdek"); IDX = {m["kimlik"]: i for i, m in enumerate(M)}

@@ -60,4 +60,7 @@ def oku(cevap, n):
         son = set(re.findall(r"(?<![%s])([%s])\)" % (_TR, g), satir[-1]))
         if len(son) == 1:
             return g.index(son.pop())
+        tek = satir[-1].strip("*_()[].: ")    # açıklamadan sonra tek başına yazılan harf: "**D**"
+        if len(tek) == 1 and tek in g:
+            return g.index(tek)
     return None

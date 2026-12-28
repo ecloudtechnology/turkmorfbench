@@ -1,5 +1,21 @@
 # Değişiklik kaydı · Changelog
 
+## 3.10.1 — 2026-12-28 · sohbet cevabı okuyucusu / chat answer reader
+
+Veri, log-olasılık puanlaması ve güven aralığı yöntemi değişmedi.
+
+- **Son satırdaki harf.** Sohbet protokolünde açıklama yazıp son satıra yalnız şık harfini koyan cevaplar (`**D**`) artık okunur.
+  Kural yalnız öbür kurallar sonuç vermediğinde işler; daha önce okunmuş hiçbir cevabın okunuşu değişmedi.
+- Sohbet tablosunda yalnız Mizan-27B değişti: 67,9 → 68,1. Sıralama ve öbür 15 modelin puanı aynı.
+- Yeni sınamalar: son satırdaki harfin okunması, açık cevap ifadesinin öncelikli kalması.
+
+Data, log-likelihood scoring and the interval method are unchanged.
+
+- **Letter on the last line.** In the chat protocol, answers that explain first and put only the option letter on the last line
+  (`**D**`) are now read. The rule applies only when the other rules give no result; no previously read answer changed.
+- In the chat table only Mizan-27B changed: 67.9 → 68.1. The ranking and the other 15 scores are the same.
+- New tests: reading the letter on the last line, and an explicit answer statement keeping priority.
+
 ## 3.10.0 — 2026-12-27 · altın cevap düzeltmeleri / gold-answer corrections
 
 Veri 3.7.0: tam küme 466.517 → 445.774, çekirdek 1.836 → 1.778 madde. Puanlama kuralı ve güven aralığı yöntemi değişmedi.

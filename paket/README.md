@@ -7,7 +7,7 @@ uydurma gövde kontrolü, kova bazında teşhis, tokenizer çözümlemesi.
 
 [eCloud Tech.](https://www.e-cloud.web.tr) · code Apache-2.0 · data CC BY 4.0 ·
 [data](https://huggingface.co/datasets/ecloudtech/TurkMorfBench) ·
-[code](https://github.com/ecloudtechnology/turkmorfbench) · release **3.10.0** ·
+[code](https://github.com/ecloudtechnology/turkmorfbench) · release **3.10.1** ·
 DOI [10.5281/zenodo.25641463](https://doi.org/10.5281/zenodo.25641463)
 
 ```bash
@@ -162,7 +162,7 @@ dondurulmuş. TurkishMMLU: aynı sabit betikle 652 temiz soru (beş şık, şans
 değil, eşli farkın kümeli önyüklemesine bakılır (`esli_fark`). Morfoloji parametre sayısıyla ölçeklenmez:
 TurkishMMLU'da şans düzeyindeki 0,8–2B modeller morfolojide 32B modellerle aynı banttadır.
 
-**Sohbet protokolü.** Aynı 1.778 çekirdek madde, sohbet modellerine istem olarak sorulur: gövde ve harfli adaylar verilir, model yalnız doğru adayın harfini yazar. Sohbet şablonu, düşünme kapalı, açgözlü çözme, en fazla 512 jeton. Harf, cevabın kendisinden okunur: tek harf ya da harfle başlayan cevap; şıkları tek tek inceleyen cevapta "doğru cevap: C" gibi açık ifade. Okunamayan cevap yanlış sayılır. Bu kip modelin talimata uyarak seçim yapma becerisini ölçer; log-olasılık tablosundan ayrı raporlanır.
+**Sohbet protokolü.** Aynı 1.778 çekirdek madde, sohbet modellerine istem olarak sorulur: gövde ve harfli adaylar verilir, model yalnız doğru adayın harfini yazar. Sohbet şablonu, düşünme kapalı, açgözlü çözme, en fazla 512 jeton. Harf, cevabın kendisinden okunur: tek harf ya da harfle başlayan cevap; şıkları tek tek inceleyen cevapta "doğru cevap: C" gibi açık ifade ya da son satırda tek başına duran harf. Okunamayan cevap yanlış sayılır. Bu kip modelin talimata uyarak seçim yapma becerisini ölçer; log-olasılık tablosundan ayrı raporlanır.
 
 | # | model | geliştiren | boyut | sohbet protokolü | %95 GA | gerçek gövde¹ | uydurma gövde¹ |
 |---|---|---|---|---|---|---|---|
@@ -171,7 +171,7 @@ TurkishMMLU'da şans düzeyindeki 0,8–2B modeller morfolojide 32B modellerle a
 | 3 | Erk Law | eCloud Tech. | 27B | **74,4** | 71,7–76,8 | 95,3 | 82,0 |
 | 4 | Erk-32B *(v2)* | eCloud Tech. | 32B | **72,4** | 69,7–75,0 | 90,1 | 77,7 |
 | 5 | Turkish-Gemma-9b-v0.1 | YTÜ COSMOS | 9B | **68,7** | 66,1–71,1 | 85,9 | 69,8 |
-| 6 | Mizan-27B | Alican Kiraz | 27B | **67,9** | 65,4–70,4 | 81,4 | 70,9 |
+| 6 | Mizan-27B | Alican Kiraz | 27B | **68,1** | 65,5–70,5 | 81,4 | 71,1 |
 | 7 | Erk-14B *(v2)* | eCloud Tech. | 14B | **67,8** | 65,3–70,2 | 84,2 | 70,0 |
 | 8 | Erk-14B *(v1)* | eCloud Tech. | 14B | **65,6** | 63,0–68,1 | 81,2 | 66,4 |
 | 9 | Qwen3-32B | Alibaba | 32B | **65,4** | 62,6–68,0 | 83,9 | 71,3 |
@@ -185,7 +185,7 @@ TurkishMMLU'da şans düzeyindeki 0,8–2B modeller morfolojide 32B modellerle a
 
 ¹ Uydurma gövde yalnız ad çekimi, ad yuvası ve ek zinciri kovalarında bulunur; diğer 11 kova yalnız gerçek kelimedir. Gerçek–uydurma karşılaştırması bu üç kovada, 467 gerçek ve 494 uydurma maddede yapılır.
 
-Türkçe için geliştirilen modeller arasında en yüksek puan Erk Law'dadır; tabanı Qwen3.8-27B'nin 15,7 puan [+13,6; +17,9] önündedir. Eşli kümeli farklar: Gemma-4-31B-it, Erk Law'ın +5,3 [+3,2; +7,4], Gemma-4-26B-A4B-it +4,0 [+1,7; +6,5] önünde; Erk Law, Erk-32B v2 ile +2,0 [−0,3; +4,2], Turkish-Gemma ile +5,7 [+3,4; +8,0], Mizan-27B ile +6,4 [+4,2; +8,6]. Taban modeller (sohbet şablonu yok) bu tabloda yer almaz. Mizan-27B yalnız Q4_K_M GGUF olarak yayımlandığı için tam ağırlığa geri çevrilerek ölçüldü. Qwen3.6-27B düşünme kapalıyken de uzun açıklama yazdığından 512 jetonluk sınırda cevaplarının çoğu harfe ulaşmadan kesildi; bu yüzden tabloya alınmadı. Cevaplar ve betikler: `sonuclar/sohbet/`.
+Türkçe için geliştirilen modeller arasında en yüksek puan Erk Law'dadır; tabanı Qwen3.8-27B'nin 15,7 puan [+13,6; +17,9] önündedir. Eşli kümeli farklar: Gemma-4-31B-it, Erk Law'ın +5,3 [+3,2; +7,4], Gemma-4-26B-A4B-it +4,0 [+1,7; +6,5] önünde; Erk Law, Erk-32B v2 ile +2,0 [−0,3; +4,2], Turkish-Gemma ile +5,7 [+3,4; +8,0], Mizan-27B ile +6,3 [+4,0; +8,5]. Taban modeller (sohbet şablonu yok) bu tabloda yer almaz. Mizan-27B yalnız Q4_K_M GGUF olarak yayımlandığı için tam ağırlığa geri çevrilerek ölçüldü. Qwen3.6-27B düşünme kapalıyken de uzun açıklama yazdığından 512 jetonluk sınırda cevaplarının çoğu harfe ulaşmadan kesildi; bu yüzden tabloya alınmadı. Cevaplar ve betikler: `sonuclar/sohbet/`.
 
 
 **Sonuç kurala bağlı değil.** 3.6 çekirdeğinde, 15 modelde `harf`, `ham` ve `jeton` aynı uçları
@@ -229,7 +229,7 @@ en çok kaybeder; `harf` bu yüzden birincil kuraldır.
 
 ### Sürümler
 
-Güncel sürüm 3.10.0'dır (veri 3.7.0, puanlama 3.7.0, güven aralığı kümelemesi 3.8.1). 3.7 çekirdeği, 3.6 çekirdeğinin alt kümesidir: eski ham çıktılar `turkmorfbench dogrula` ile yeniden puanlanır, model yeniden koşulmaz. Veri ya da puanlama kodunu değiştiren her
+Güncel sürüm 3.10.1'dir (veri 3.7.0, puanlama 3.7.0, güven aralığı kümelemesi 3.8.1, sohbet cevabı okuyucusu 3.10.1). 3.7 çekirdeği, 3.6 çekirdeğinin alt kümesidir: eski ham çıktılar `turkmorfbench dogrula` ile yeniden puanlanır, model yeniden koşulmaz. Veri ya da puanlama kodunu değiştiren her
 sürüm `CHANGELOG.md`'de gerekçesiyle kayıtlıdır; farklı veri sürümlerinin
 sayıları birbiriyle karşılaştırılmaz. Paket `tutarlilik.py` ile belge, veri ve
 yayımlanan paket arasında tutarlılık denetiminden geçer.
@@ -343,7 +343,7 @@ The top ranks are a statistical tie; compare two models by the cluster bootstrap
 (`esli_fark`), not by interval overlap. Morphology does not scale with parameter count: 0.8–2B models at chance
 on TurkishMMLU sit in the same band as 32B models on morphology.
 
-**Chat protocol.** The same 1,778 core items are posed to chat models as a prompt: the stem and lettered candidates are given and the model writes only the letter of the correct candidate. Chat template, thinking off, greedy decoding, at most 512 tokens. The letter is read from the answer itself: a single letter or an answer that starts with one; in answers that go through the options one by one, an explicit statement such as "correct answer: C". Unreadable answers count as wrong. This mode measures choosing by following an instruction and is reported separately from the log-likelihood table.
+**Chat protocol.** The same 1,778 core items are posed to chat models as a prompt: the stem and lettered candidates are given and the model writes only the letter of the correct candidate. Chat template, thinking off, greedy decoding, at most 512 tokens. The letter is read from the answer itself: a single letter or an answer that starts with one; in answers that go through the options one by one, an explicit statement such as "correct answer: C", or a letter standing alone on the last line. Unreadable answers count as wrong. This mode measures choosing by following an instruction and is reported separately from the log-likelihood table.
 
 | # | model | developer | size | chat protocol | 95% CI | real stems¹ | nonce stems¹ |
 |---|---|---|---|---|---|---|---|
@@ -352,7 +352,7 @@ on TurkishMMLU sit in the same band as 32B models on morphology.
 | 3 | Erk Law | eCloud Tech. | 27B | **74.4** | 71.7–76.8 | 95.3 | 82.0 |
 | 4 | Erk-32B *(v2)* | eCloud Tech. | 32B | **72.4** | 69.7–75.0 | 90.1 | 77.7 |
 | 5 | Turkish-Gemma-9b-v0.1 | YTÜ COSMOS | 9B | **68.7** | 66.1–71.1 | 85.9 | 69.8 |
-| 6 | Mizan-27B | Alican Kiraz | 27B | **67.9** | 65.4–70.4 | 81.4 | 70.9 |
+| 6 | Mizan-27B | Alican Kiraz | 27B | **68.1** | 65.5–70.5 | 81.4 | 71.1 |
 | 7 | Erk-14B *(v2)* | eCloud Tech. | 14B | **67.8** | 65.3–70.2 | 84.2 | 70.0 |
 | 8 | Erk-14B *(v1)* | eCloud Tech. | 14B | **65.6** | 63.0–68.1 | 81.2 | 66.4 |
 | 9 | Qwen3-32B | Alibaba | 32B | **65.4** | 62.6–68.0 | 83.9 | 71.3 |
@@ -366,7 +366,7 @@ on TurkishMMLU sit in the same band as 32B models on morphology.
 
 ¹ Nonce stems occur only in the noun inflection, noun buffer and suffix chain buckets; the other 11 buckets contain only real words. The real-versus-nonce comparison is made on these three buckets, 467 real and 494 nonce items.
 
-Among models developed for Turkish, Erk Law has the highest score; it is 15.7 points [+13.6, +17.9] ahead of its base model, Qwen3.8-27B. Paired clustered differences: Gemma-4-31B-it is +5.3 [+3.2, +7.4] and Gemma-4-26B-A4B-it +4.0 [+1.7, +6.5] ahead of Erk Law; Erk Law is +2.0 [−0.3, +4.2] vs Erk-32B v2, +5.7 [+3.4, +8.0] vs Turkish-Gemma and +6.4 [+4.2, +8.6] vs Mizan-27B. Base models (no chat template) are not in this table. Mizan-27B is published only as a Q4_K_M GGUF and was measured after conversion back to full weights. Qwen3.6-27B writes long explanations even with thinking off, so most of its answers were cut off by the 512-token limit before reaching a letter; it is therefore left out. Answers and scripts: `sonuclar/sohbet/`.
+Among models developed for Turkish, Erk Law has the highest score; it is 15.7 points [+13.6, +17.9] ahead of its base model, Qwen3.8-27B. Paired clustered differences: Gemma-4-31B-it is +5.3 [+3.2, +7.4] and Gemma-4-26B-A4B-it +4.0 [+1.7, +6.5] ahead of Erk Law; Erk Law is +2.0 [−0.3, +4.2] vs Erk-32B v2, +5.7 [+3.4, +8.0] vs Turkish-Gemma and +6.3 [+4.0, +8.5] vs Mizan-27B. Base models (no chat template) are not in this table. Mizan-27B is published only as a Q4_K_M GGUF and was measured after conversion back to full weights. Qwen3.6-27B writes long explanations even with thinking off, so most of its answers were cut off by the 512-token limit before reaching a letter; it is therefore left out. Answers and scripts: `sonuclar/sohbet/`.
 
 
 **The result does not depend on the rule.** On the 3.6 core, across 15 models, `harf`, `ham` and
@@ -411,7 +411,7 @@ this is why `harf` is the primary rule.
 
 ### Versions
 
-The current release is 3.10.0 (data 3.7.0, scoring 3.7.0, interval clustering 3.8.1). The 3.7 core is a subset of the 3.6 core: earlier raw outputs are rescored with `turkmorfbench dogrula`, without running the model again. Every change to data or scoring code is recorded
+The current release is 3.10.1 (data 3.7.0, scoring 3.7.0, interval clustering 3.8.1, chat answer reader 3.10.1). The 3.7 core is a subset of the 3.6 core: earlier raw outputs are rescored with `turkmorfbench dogrula`, without running the model again. Every change to data or scoring code is recorded
 with its rationale in `CHANGELOG.md`; figures from different data versions are not
 comparable. `tutarlilik.py` checks documentation, data and the published package
 against each other.
@@ -425,7 +425,7 @@ against each other.
   title     = {TurkMorfBench: A Diagnostic Morphology Benchmark for Turkish Language Models},
   author    = {{eCloud Tech.}},
   year      = {2026},
-  version   = {3.10.0},
+  version   = {3.10.1},
   doi       = {10.5281/zenodo.25641463},
   url       = {https://github.com/ecloudtechnology/turkmorfbench},
   note      = {Data: https://huggingface.co/datasets/ecloudtech/TurkMorfBench. A paper citation will replace this entry when published.}
