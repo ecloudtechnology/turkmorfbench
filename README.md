@@ -166,26 +166,30 @@ TurkishMMLU'da şans düzeyindeki 0,8–2B modeller morfolojide 32B modellerle a
 
 | # | model | geliştiren | boyut | sohbet protokolü | %95 GA | gerçek gövde¹ | uydurma gövde¹ |
 |---|---|---|---|---|---|---|---|
-| 1 | Gemma-4-31B-it | Google | 31B | **79,6** | 77,3–81,9 | 96,4 | 86,4 |
-| 2 | Gemma-4-26B-A4B-it | Google | 26B (MoE) | **78,4** | 76,1–80,5 | 92,5 | 85,6 |
-| 3 | Erk Law | eCloud Tech. | 27B | **74,4** | 71,7–76,8 | 95,3 | 82,0 |
-| 4 | Erk-32B *(v2)* | eCloud Tech. | 32B | **72,4** | 69,7–75,0 | 90,1 | 77,7 |
-| 5 | Turkish-Gemma-9b-v0.1 | YTÜ COSMOS | 9B | **68,7** | 66,1–71,1 | 85,9 | 69,8 |
-| 6 | Mizan-27B | Alican Kiraz | 27B | **68,1** | 65,5–70,5 | 81,4 | 71,1 |
-| 7 | Erk-14B *(v2)* | eCloud Tech. | 14B | **67,8** | 65,3–70,2 | 84,2 | 70,0 |
-| 8 | Erk-14B *(v1)* | eCloud Tech. | 14B | **65,6** | 63,0–68,1 | 81,2 | 66,4 |
-| 9 | Qwen3-32B | Alibaba | 32B | **65,4** | 62,6–68,0 | 83,9 | 71,3 |
-| 10 | Qwen3.8-27B | Alibaba | 27B | **58,6** | 56,0–61,0 | 74,7 | 62,8 |
-| 11 | wiroai-turkish-llm-9b | WiroAI | 9B | **57,9** | 55,5–60,4 | 70,0 | 59,9 |
-| 12 | Turkish-Llama-8b-Instruct-v0.1 | YTÜ COSMOS | 8B | **51,7** | 49,1–54,3 | 65,1 | 52,2 |
-| 13 | Trendyol-LLM-7B-chat-v4.1.0 | Trendyol | 7B | **48,3** | 45,9–50,7 | 55,0 | 41,5 |
-| 14 | Trendyol-LLM-7b-chat-v1.0 | Trendyol | 7B | **36,4** | 34,2–38,5 | 39,8 | 32,4 |
-| 15 | Kumru-2B | VNGRS | 2B | **33,6** | 31,5–35,7 | 31,9 | 31,4 |
-| 16 | Turkcell-LLM-7b-v1 | Turkcell | 7B | **28,5** | 26,5–30,5 | 27,6 | 26,9 |
+| 1 | DeepSeek-V4.1-Flash² | DeepSeek | 552B (MoE) | **84,4** | 82,4–86,2 | 95,7 | 81,8 |
+| 2 | Qwen3.8-Flash-Next² | Alibaba | 125B (MoE) | **81,3** | 79,2–83,2 | 92,9 | 78,9 |
+| 3 | Gemma-4-31B-it | Google | 31B | **79,6** | 77,3–81,9 | 96,4 | 86,4 |
+| 4 | Gemma-4-26B-A4B-it | Google | 26B (MoE) | **78,4** | 76,1–80,5 | 92,5 | 85,6 |
+| 5 | Erk Law | eCloud Tech. | 27B | **74,4** | 71,7–76,8 | 95,3 | 82,0 |
+| 6 | Erk-32B *(v2)* | eCloud Tech. | 32B | **72,4** | 69,7–75,0 | 90,1 | 77,7 |
+| 7 | Turkish-Gemma-9b-v0.1 | YTÜ COSMOS | 9B | **68,7** | 66,1–71,1 | 85,9 | 69,8 |
+| 8 | Mizan-27B | Alican Kiraz | 27B | **68,1** | 65,5–70,5 | 81,4 | 71,1 |
+| 9 | Erk-14B *(v2)* | eCloud Tech. | 14B | **67,8** | 65,3–70,2 | 84,2 | 70,0 |
+| 10 | Erk-14B *(v1)* | eCloud Tech. | 14B | **65,6** | 63,0–68,1 | 81,2 | 66,4 |
+| 11 | Qwen3-32B | Alibaba | 32B | **65,4** | 62,6–68,0 | 83,9 | 71,3 |
+| 12 | Qwen3.8-27B | Alibaba | 27B | **58,6** | 56,0–61,0 | 74,7 | 62,8 |
+| 13 | wiroai-turkish-llm-9b | WiroAI | 9B | **57,9** | 55,5–60,4 | 70,0 | 59,9 |
+| 14 | Turkish-Llama-8b-Instruct-v0.1 | YTÜ COSMOS | 8B | **51,7** | 49,1–54,3 | 65,1 | 52,2 |
+| 15 | Trendyol-LLM-7B-chat-v4.1.0 | Trendyol | 7B | **48,3** | 45,9–50,7 | 55,0 | 41,5 |
+| 16 | Trendyol-LLM-7b-chat-v1.0 | Trendyol | 7B | **36,4** | 34,2–38,5 | 39,8 | 32,4 |
+| 17 | Kumru-2B | VNGRS | 2B | **33,6** | 31,5–35,7 | 31,9 | 31,4 |
+| 18 | Turkcell-LLM-7b-v1 | Turkcell | 7B | **28,5** | 26,5–30,5 | 27,6 | 26,9 |
 
 ¹ Uydurma gövde yalnız ad çekimi, ad yuvası ve ek zinciri kovalarında bulunur; diğer 11 kova yalnız gerçek kelimedir. Gerçek–uydurma karşılaştırması bu üç kovada, 467 gerçek ve 494 uydurma maddede yapılır.
 
-Türkçe için geliştirilen modeller arasında en yüksek puan Erk Law'dadır; tabanı Qwen3.8-27B'nin 15,7 puan [+13,6; +17,9] önündedir. Eşli kümeli farklar: Gemma-4-31B-it, Erk Law'ın +5,3 [+3,2; +7,4], Gemma-4-26B-A4B-it +4,0 [+1,7; +6,5] önünde; Erk Law, Erk-32B v2 ile +2,0 [−0,3; +4,2], Turkish-Gemma ile +5,7 [+3,4; +8,0], Mizan-27B ile +6,3 [+4,0; +8,5]. Taban modeller (sohbet şablonu yok) bu tabloda yer almaz. Mizan-27B yalnız Q4_K_M GGUF olarak yayımlandığı için tam ağırlığa geri çevrilerek ölçüldü. Qwen3.6-27B düşünme kapalıyken de uzun açıklama yazdığından 512 jetonluk sınırda cevaplarının çoğu harfe ulaşmadan kesildi; bu yüzden tabloya alınmadı. Cevaplar ve betikler: `sonuclar/sohbet/`.
+² Açık ağırlıklı bu iki model [Evren](https://evren.ssyz.org.tr) API'si üzerinden, aynı istem ve ayarlarla 29.12.2026'da ölçüldü. Kontrol olarak aynı yoldan ölçülen Gemma-4-26B-A4B-it 78,0 aldı (yerel ağırlıkla 78,4).
+
+Türkçe için geliştirilen modeller arasında en yüksek puan Erk Law'dadır; tabanı Qwen3.8-27B'nin 15,7 puan [+13,6; +17,9] önündedir. Eşli kümeli farklar: DeepSeek-V4.1-Flash, Erk Law'ın +10,0 [+7,7; +12,4], Qwen3.8-Flash-Next +6,9 [+4,7; +9,2], Gemma-4-31B-it +5,3 [+3,2; +7,4], Gemma-4-26B-A4B-it +4,0 [+1,7; +6,5] önünde; Erk Law, Erk-32B v2 ile +2,0 [−0,3; +4,2], Turkish-Gemma ile +5,7 [+3,4; +8,0], Mizan-27B ile +6,3 [+4,0; +8,5]. Taban modeller (sohbet şablonu yok) bu tabloda yer almaz. Mizan-27B yalnız Q4_K_M GGUF olarak yayımlandığı için tam ağırlığa geri çevrilerek ölçüldü. Qwen3.6-27B düşünme kapalıyken de uzun açıklama yazdığından 512 jetonluk sınırda cevaplarının çoğu harfe ulaşmadan kesildi; bu yüzden tabloya alınmadı. Cevaplar ve betikler: `sonuclar/sohbet/`.
 
 
 **Sonuç kurala bağlı değil.** 3.6 çekirdeğinde, 15 modelde `harf`, `ham` ve `jeton` aynı uçları
@@ -347,26 +351,30 @@ on TurkishMMLU sit in the same band as 32B models on morphology.
 
 | # | model | developer | size | chat protocol | 95% CI | real stems¹ | nonce stems¹ |
 |---|---|---|---|---|---|---|---|
-| 1 | Gemma-4-31B-it | Google | 31B | **79.6** | 77.3–81.9 | 96.4 | 86.4 |
-| 2 | Gemma-4-26B-A4B-it | Google | 26B (MoE) | **78.4** | 76.1–80.5 | 92.5 | 85.6 |
-| 3 | Erk Law | eCloud Tech. | 27B | **74.4** | 71.7–76.8 | 95.3 | 82.0 |
-| 4 | Erk-32B *(v2)* | eCloud Tech. | 32B | **72.4** | 69.7–75.0 | 90.1 | 77.7 |
-| 5 | Turkish-Gemma-9b-v0.1 | YTÜ COSMOS | 9B | **68.7** | 66.1–71.1 | 85.9 | 69.8 |
-| 6 | Mizan-27B | Alican Kiraz | 27B | **68.1** | 65.5–70.5 | 81.4 | 71.1 |
-| 7 | Erk-14B *(v2)* | eCloud Tech. | 14B | **67.8** | 65.3–70.2 | 84.2 | 70.0 |
-| 8 | Erk-14B *(v1)* | eCloud Tech. | 14B | **65.6** | 63.0–68.1 | 81.2 | 66.4 |
-| 9 | Qwen3-32B | Alibaba | 32B | **65.4** | 62.6–68.0 | 83.9 | 71.3 |
-| 10 | Qwen3.8-27B | Alibaba | 27B | **58.6** | 56.0–61.0 | 74.7 | 62.8 |
-| 11 | wiroai-turkish-llm-9b | WiroAI | 9B | **57.9** | 55.5–60.4 | 70.0 | 59.9 |
-| 12 | Turkish-Llama-8b-Instruct-v0.1 | YTÜ COSMOS | 8B | **51.7** | 49.1–54.3 | 65.1 | 52.2 |
-| 13 | Trendyol-LLM-7B-chat-v4.1.0 | Trendyol | 7B | **48.3** | 45.9–50.7 | 55.0 | 41.5 |
-| 14 | Trendyol-LLM-7b-chat-v1.0 | Trendyol | 7B | **36.4** | 34.2–38.5 | 39.8 | 32.4 |
-| 15 | Kumru-2B | VNGRS | 2B | **33.6** | 31.5–35.7 | 31.9 | 31.4 |
-| 16 | Turkcell-LLM-7b-v1 | Turkcell | 7B | **28.5** | 26.5–30.5 | 27.6 | 26.9 |
+| 1 | DeepSeek-V4.1-Flash² | DeepSeek | 552B (MoE) | **84.4** | 82.4–86.2 | 95.7 | 81.8 |
+| 2 | Qwen3.8-Flash-Next² | Alibaba | 125B (MoE) | **81.3** | 79.2–83.2 | 92.9 | 78.9 |
+| 3 | Gemma-4-31B-it | Google | 31B | **79.6** | 77.3–81.9 | 96.4 | 86.4 |
+| 4 | Gemma-4-26B-A4B-it | Google | 26B (MoE) | **78.4** | 76.1–80.5 | 92.5 | 85.6 |
+| 5 | Erk Law | eCloud Tech. | 27B | **74.4** | 71.7–76.8 | 95.3 | 82.0 |
+| 6 | Erk-32B *(v2)* | eCloud Tech. | 32B | **72.4** | 69.7–75.0 | 90.1 | 77.7 |
+| 7 | Turkish-Gemma-9b-v0.1 | YTÜ COSMOS | 9B | **68.7** | 66.1–71.1 | 85.9 | 69.8 |
+| 8 | Mizan-27B | Alican Kiraz | 27B | **68.1** | 65.5–70.5 | 81.4 | 71.1 |
+| 9 | Erk-14B *(v2)* | eCloud Tech. | 14B | **67.8** | 65.3–70.2 | 84.2 | 70.0 |
+| 10 | Erk-14B *(v1)* | eCloud Tech. | 14B | **65.6** | 63.0–68.1 | 81.2 | 66.4 |
+| 11 | Qwen3-32B | Alibaba | 32B | **65.4** | 62.6–68.0 | 83.9 | 71.3 |
+| 12 | Qwen3.8-27B | Alibaba | 27B | **58.6** | 56.0–61.0 | 74.7 | 62.8 |
+| 13 | wiroai-turkish-llm-9b | WiroAI | 9B | **57.9** | 55.5–60.4 | 70.0 | 59.9 |
+| 14 | Turkish-Llama-8b-Instruct-v0.1 | YTÜ COSMOS | 8B | **51.7** | 49.1–54.3 | 65.1 | 52.2 |
+| 15 | Trendyol-LLM-7B-chat-v4.1.0 | Trendyol | 7B | **48.3** | 45.9–50.7 | 55.0 | 41.5 |
+| 16 | Trendyol-LLM-7b-chat-v1.0 | Trendyol | 7B | **36.4** | 34.2–38.5 | 39.8 | 32.4 |
+| 17 | Kumru-2B | VNGRS | 2B | **33.6** | 31.5–35.7 | 31.9 | 31.4 |
+| 18 | Turkcell-LLM-7b-v1 | Turkcell | 7B | **28.5** | 26.5–30.5 | 27.6 | 26.9 |
 
 ¹ Nonce stems occur only in the noun inflection, noun buffer and suffix chain buckets; the other 11 buckets contain only real words. The real-versus-nonce comparison is made on these three buckets, 467 real and 494 nonce items.
 
-Among models developed for Turkish, Erk Law has the highest score; it is 15.7 points [+13.6, +17.9] ahead of its base model, Qwen3.8-27B. Paired clustered differences: Gemma-4-31B-it is +5.3 [+3.2, +7.4] and Gemma-4-26B-A4B-it +4.0 [+1.7, +6.5] ahead of Erk Law; Erk Law is +2.0 [−0.3, +4.2] vs Erk-32B v2, +5.7 [+3.4, +8.0] vs Turkish-Gemma and +6.3 [+4.0, +8.5] vs Mizan-27B. Base models (no chat template) are not in this table. Mizan-27B is published only as a Q4_K_M GGUF and was measured after conversion back to full weights. Qwen3.6-27B writes long explanations even with thinking off, so most of its answers were cut off by the 512-token limit before reaching a letter; it is therefore left out. Answers and scripts: `sonuclar/sohbet/`.
+² These two open-weight models were measured through the [Evren](https://evren.ssyz.org.tr) API on 29 December 2026 with the same prompt and settings. As a control, Gemma-4-26B-A4B-it measured the same way scored 78.0 (78.4 with local weights).
+
+Among models developed for Turkish, Erk Law has the highest score; it is 15.7 points [+13.6, +17.9] ahead of its base model, Qwen3.8-27B. Paired clustered differences: DeepSeek-V4.1-Flash is +10.0 [+7.7, +12.4], Qwen3.8-Flash-Next +6.9 [+4.7, +9.2], Gemma-4-31B-it +5.3 [+3.2, +7.4] and Gemma-4-26B-A4B-it +4.0 [+1.7, +6.5] ahead of Erk Law; Erk Law is +2.0 [−0.3, +4.2] vs Erk-32B v2, +5.7 [+3.4, +8.0] vs Turkish-Gemma and +6.3 [+4.0, +8.5] vs Mizan-27B. Base models (no chat template) are not in this table. Mizan-27B is published only as a Q4_K_M GGUF and was measured after conversion back to full weights. Qwen3.6-27B writes long explanations even with thinking off, so most of its answers were cut off by the 512-token limit before reaching a letter; it is therefore left out. Answers and scripts: `sonuclar/sohbet/`.
 
 
 **The result does not depend on the rule.** On the 3.6 core, across 15 models, `harf`, `ham` and

@@ -1,5 +1,10 @@
 # Değişiklik kaydı · Changelog
 
+## Sonuçlar — 2026-12-29 · yeni modeller / new models
+
+- Sohbet tablosuna DeepSeek-V4.1-Flash (84,4) ve Qwen3.8-Flash-Next (81,3) eklendi; Evren API'si üzerinden ölçüldü. Ham cevaplar ve Gemma-4-26B-A4B-it kontrolü: `sonuclar/sohbet/`. Paket, veri ve öbür puanlar değişmedi.
+- DeepSeek-V4.1-Flash (84.4) and Qwen3.8-Flash-Next (81.3) were added to the chat table, measured through the Evren API. Raw answers and the Gemma-4-26B-A4B-it control: `sonuclar/sohbet/`. The package, the data and the other scores are unchanged.
+
 ## 3.10.1 — 2026-12-28 · sohbet cevabı okuyucusu / chat answer reader
 
 Veri, log-olasılık puanlaması ve güven aralığı yöntemi değişmedi.
