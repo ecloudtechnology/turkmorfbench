@@ -10,6 +10,8 @@ uydurma gövde kontrolü, kova bazında teşhis, tokenizer çözümlemesi.
 [code](https://github.com/ecloudtechnology/turkmorfbench) · release **3.10.1** ·
 DOI [10.5281/zenodo.25641463](https://doi.org/10.5281/zenodo.25641463)
 
+[![Colab'da aç · Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ecloudtechnology/turkmorfbench/blob/main/colab/turkmorfbench-colab.ipynb) Kurulum yapmadan modelinizi ölçün · Test your model without installing anything
+
 ```bash
 pip install turkmorfbench               # API endpoint / API uç noktası
 pip install "turkmorfbench[yerel]"      # local weights / yerel model
@@ -216,6 +218,7 @@ en çok kaybeder; `harf` bu yüzden birincil kuraldır.
 
 ### Kendi modelinizi ölçün ve gönderin
 
+- **Tarayıcıdan:** [Colab not defteri](https://colab.research.google.com/github/ecloudtechnology/turkmorfbench/blob/main/colab/turkmorfbench-colab.ipynb) ücretsiz T4 GPU'da modelinizi ölçer, hangi ekte hata yaptığını gösterir ve gönderim dosyasını hazırlar (7B'ye kadar modeller için uygundur).
 - **lm-evaluation-harness:** [`lm_eval_gorevi/turkmorfbench`](https://github.com/ecloudtechnology/turkmorfbench/tree/main/lm_eval_gorevi/turkmorfbench) görevi aynı istemi ve karakter normalleştirmesini kullanır.
 - **Liderlik tablosu:** `turkmorfbench gonder` ham çıktıyı üretir, `turkmorfbench dogrula` denetleyip puanlar. Kurallar
   bütün modeller için aynıdır: [GONDERIM.md](https://github.com/ecloudtechnology/turkmorfbench/blob/main/GONDERIM.md)
@@ -401,6 +404,7 @@ this is why `harf` is the primary rule.
 
 ### Measure and submit your own model
 
+- **In your browser:** the [Colab notebook](https://colab.research.google.com/github/ecloudtechnology/turkmorfbench/blob/main/colab/turkmorfbench-colab.ipynb) scores your model on a free T4 GPU, shows which suffixes it gets wrong and prepares the submission file (suitable for models up to about 7B).
 - **lm-evaluation-harness:** the [`lm_eval_gorevi/turkmorfbench`](https://github.com/ecloudtechnology/turkmorfbench/tree/main/lm_eval_gorevi/turkmorfbench) task uses the same prompt and character normalisation.
 - **Leaderboard:** `turkmorfbench gonder` produces raw output, `turkmorfbench dogrula` checks and scores it. The rules
   are the same for every model: [GONDERIM.md](https://github.com/ecloudtechnology/turkmorfbench/blob/main/GONDERIM.md)
