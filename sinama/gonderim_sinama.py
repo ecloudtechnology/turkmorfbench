@@ -26,7 +26,8 @@ for ad, o in OZET.items():
                  (r["gercek_govde"], o["gercek"]), (r["uydurma_govde"], o["nonce"])):
         assert abs(a - b) < 1e-9, (ad, a, b)
     assert r["okunamadi"] == o["okunamadi"], ad
-    assert r["atlanan_eski_madde"] == len(veri.cikarilan()), ad
+    # 3.6 çekirdeğiyle koşulanlarda 58, 3.10 çekirdeğiyle koşulanlarda 0
+    assert r["atlanan_eski_madde"] == len({x["kimlik"] for x in R} & set(veri.cikarilan())) and r["atlanan_eski_madde"] in (0, 58), ad
 # 3.6 çekirdeğiyle alınmış dosya ile yalnız bugünkü maddeleri taşıyan dosya aynı sonucu verir
 _v = veri.cikarilan()
 _a = gonderim.dogrula(klasor([{"kimlik": x["kimlik"], "cevap": x["cevap"]} for x in R], "sohbet"), b=200)[0]
